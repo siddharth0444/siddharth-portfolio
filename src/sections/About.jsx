@@ -35,7 +35,7 @@ export default function About() {
             I care about the boring-but-important parts: honest baselines, leakage checks, calibration, and writing down what a model <u>can’t</u> do.
           </p>
           <p className="about__plain">
-            Fresh BTech CSE graduate (2026) in Jaipur, available to join immediately. Every project below ships with tests, CI and a write-up of its limits.
+            BTech CSE graduate (2026) with two data science internships behind me, at Cognifyz and Upflairs. Available to join immediately. Every project below ships with tests, CI and a write-up of its limits.
           </p>
         </div>
 
