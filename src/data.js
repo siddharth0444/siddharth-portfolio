@@ -111,6 +111,12 @@ export const education = {
 
 export const certifications = [
   {
+    issuer: 'NVIDIA',
+    title: 'Introduction to Networking',
+    date: 'Dec 2026',
+    color: 'green',
+  },
+  {
     issuer: 'Oracle',
     title: 'OCI Certified Foundations Associate: Agentic AI',
     date: 'Nov 2026',
