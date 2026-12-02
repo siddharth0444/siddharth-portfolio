@@ -8,6 +8,7 @@ export const navItems = [
   { label: 'Home', href: '#top', icon: '★' },
   { label: 'About', href: '#about', icon: '●' },
   { label: 'Projects', href: '#projects', icon: '▦' },
+  { label: 'Experience', href: '#experience', icon: '▲' },
   { label: 'Education', href: '#education', icon: '✎' },
   { label: 'Contact', href: '#contact', icon: '◆' },
 ]
