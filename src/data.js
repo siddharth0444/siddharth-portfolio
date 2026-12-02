@@ -75,6 +75,18 @@ export const experience = [
     dates: 'Aug 2026 – Nov 2026',
     color: 'green',
   },
+  {
+    role: 'Data Science Intern',
+    company: 'Upflairs Pvt Ltd',
+    type: 'Internship',
+    place: 'Kota, Rajasthan',
+    dates: 'Jul 2024 – Aug 2024',
+    color: 'blue',
+    points: [
+      'Worked on data science projects, cleaning and preprocessing raw data to improve its integrity.',
+      'Ran exploratory data analysis (EDA) to surface insights and trends.',
+    ],
+  },
 ]
 
 export const education = {
