@@ -111,6 +111,12 @@ export const education = {
 
 export const certifications = [
   {
+    issuer: 'Tata Group · Forage',
+    title: 'GenAI Powered Data Analytics Job Simulation',
+    date: 'Nov 2026',
+    color: 'blue',
+  },
+  {
     issuer: 'Oracle',
     title: 'OCI 2025 Certified Data Science Professional',
     date: 'Sep 2025',
