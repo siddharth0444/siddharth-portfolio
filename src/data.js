@@ -141,6 +141,12 @@ export const certifications = [
     color: 'blue',
   },
   {
+    issuer: 'McKinsey.org',
+    title: 'Forward Program: problem solving, communication and digital skills',
+    date: 'Dec 2025',
+    color: 'green',
+  },
+  {
     issuer: 'Oracle',
     title: 'OCI 2025 Certified Data Science Professional',
     date: 'Sep 2025',
@@ -164,11 +170,5 @@ export const certifications = [
     date: 'Jul 2025',
     color: 'blue',
     verify: 'https://www.credly.com/badges/7d33fb5d-3f29-4bfd-903e-f510fd41137f',
-  },
-  {
-    issuer: 'McKinsey.org',
-    title: 'Forward Program: problem solving, communication and digital skills',
-    date: 'Dec 2025',
-    color: 'green',
   },
 ]
