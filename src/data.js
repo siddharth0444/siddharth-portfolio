@@ -87,6 +87,17 @@ export const experience = [
       'Ran exploratory data analysis (EDA) to surface insights and trends.',
     ],
   },
+  {
+    role: 'Web Development Intern',
+    company: 'Upflairs Pvt Ltd',
+    type: 'Internship',
+    place: 'Jaipur, Rajasthan',
+    dates: 'Aug 2023 – Sep 2023',
+    color: 'pink',
+    points: [
+      'Built and designed web pages with HTML, CSS and JavaScript, with a focus on responsive design and debugging.',
+    ],
+  },
 ]
 
 export const education = {
