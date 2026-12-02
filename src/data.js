@@ -155,7 +155,7 @@ export const certifications = [
   {
     issuer: 'Oracle',
     title: 'OCI 2025 Certified AI Foundations Associate',
-    date: '2025',
+    date: 'Aug 2025',
     color: 'red',
   },
   {
