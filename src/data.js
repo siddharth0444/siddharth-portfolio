@@ -111,6 +111,12 @@ export const education = {
 
 export const certifications = [
   {
+    issuer: 'EY · Microsoft',
+    title: 'AI Skills Passport',
+    date: 'Nov 2026',
+    color: 'yellow',
+  },
+  {
     issuer: 'Tata Group · Forage',
     title: 'Data Visualisation: Empowering Business with Effective Insights',
     date: 'Nov 2026',
