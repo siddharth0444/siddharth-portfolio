@@ -112,6 +112,12 @@ export const education = {
 export const certifications = [
   {
     issuer: 'Tata Group · Forage',
+    title: 'Data Visualisation: Empowering Business with Effective Insights',
+    date: 'Nov 2026',
+    color: 'blue',
+  },
+  {
+    issuer: 'Tata Group · Forage',
     title: 'GenAI Powered Data Analytics Job Simulation',
     date: 'Nov 2026',
     color: 'blue',
