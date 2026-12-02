@@ -1,0 +1,126 @@
+.experience {
+  padding: 0 48px 96px;
+}
+
+.experience__head {
+  margin-bottom: 40px;
+}
+
+.experience__margin {
+  margin: 0 0 4px 32px;
+  font-size: 22px;
+}
+
+.experience__title {
+  margin: 0;
+  font-size: clamp(32px, 4.6vw, 52px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+/* A hand-ruled timeline down the left margin */
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 24px;
+  max-width: 860px;
+  margin: 0;
+  padding: 0 0 0 40px;
+  list-style: none;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 11px;
+  border-left: 2px dashed var(--line);
+}
+
+.job {
+  position: relative;
+}
+
+.job__dot {
+  position: absolute;
+  top: 22px;
+  left: -37px;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.job__card {
+  padding: 20px 24px;
+  border: 1.5px solid var(--line);
+  border-left: 8px solid var(--accent);
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.job__dates {
+  display: inline-block;
+  margin: 0;
+  padding: 3px 8px;
+  background: var(--yellow);
+  font-size: 10.5px;
+}
+
+.job__role {
+  margin: 12px 0 0;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.job__company {
+  margin: 4px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.job__meta {
+  margin: 4px 0 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.job__points {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.job__points li + li {
+  margin-top: 4px;
+}
+
+@media (max-width: 560px) {
+  .experience {
+    padding: 0 20px 72px;
+  }
+
+  .experience__margin {
+    margin-left: 8px;
+  }
+
+  .timeline {
+    padding-left: 32px;
+  }
+
+  .timeline::before {
+    left: 7px;
+  }
+
+  .job__dot {
+    left: -33px;
+  }
+
+  .job__card {
+    padding: 18px 18px;
+  }
+}

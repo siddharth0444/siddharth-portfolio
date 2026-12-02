@@ -66,6 +66,17 @@ export const skills = [
   { name: 'pytest & CI', icon: '✅', color: 'green', dark: true },
 ]
 
+export const experience = [
+  {
+    role: 'Data Science Intern',
+    company: 'Cognifyz IT Solutions Pvt. Ltd.',
+    type: 'Full-time',
+    place: 'Remote',
+    dates: 'Aug 2026 – Nov 2026',
+    color: 'green',
+  },
+]
+
 export const education = {
   degree: 'BTech',
   field: 'Computer Science and Engineering',
