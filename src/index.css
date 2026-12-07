@@ -86,7 +86,8 @@ button:focus-visible {
     var(--rule) 32px
   );
   box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.45);
-  overflow: hidden;
+  /* Not hidden: that would stop the nav and project cards from sticking */
+  overflow: clip;
 }
 
 /* Shared small pieces */
