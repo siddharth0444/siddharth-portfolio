@@ -43,8 +43,22 @@
   line-height: 1.6;
 }
 
-.contact__mail {
+.contact__email {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
   margin-top: 28px;
+}
+
+.contact__copy {
+  justify-content: center;
+  min-width: 160px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.contact__mail {
   text-transform: none;
   letter-spacing: 0.02em;
 }

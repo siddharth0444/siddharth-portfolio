@@ -1,5 +1,6 @@
 import { links } from '../data.js'
 import { ArrowUpRight, GitHubIcon, LinkedInIcon, MailIcon } from '../icons.jsx'
+import CopyEmail from './CopyEmail.jsx'
 import './Contact.css'
 
 const year = new Date().getFullYear()
@@ -20,10 +21,13 @@ export default function Contact() {
           I’m looking for Data Scientist and ML Engineer roles where I can work on real data with an experienced team. Available to start immediately.
         </p>
 
-        <a className="button button--dark contact__mail" href={`mailto:${links.email}`}>
-          <span className="button__icon"><MailIcon /></span>
-          {links.email}
-        </a>
+        <div className="contact__email">
+          <a className="button button--dark contact__mail" href={`mailto:${links.email}`}>
+            <span className="button__icon"><MailIcon /></span>
+            {links.email}
+          </a>
+          <CopyEmail email={links.email} />
+        </div>
 
         <div className="contact__links">
           <a href={links.linkedin} target="_blank" rel="noreferrer" className="note" style={{ background: 'var(--pink)', color: '#fff' }}>
