@@ -6,7 +6,7 @@ Personal portfolio for my Data Science and Machine Learning work. It's a single-
 
 - **Hero:** who I am, what I do, and the roles I'm open to, with scattered dots that settle into a real least-squares fit.
 - **About:** a short intro, real charts from my projects, and the tools I use.
-- **Projects:** each card has its key result metrics, an interactive demo or preview based on the project's own results, and links to the code and live demo.
+- **Projects:** each card has its key result metrics, an interactive demo or preview based on the project's own results, links to the code and live demo, and a "Lab notes" page covering how it works, where it could have gone wrong and what it can't do.
   - Credit Risk Scorer, with a "You be the bank" demo: drag the risk threshold and try to match the model's pick on 6,000 test customers
   - India Air Quality Analysis, with a "Pick your city" demo of the lockdown's effect on NO₂ in 12 cities
   - Deckhand, with a replay of its phone-to-Mac approval flow
@@ -28,7 +28,7 @@ npm run lint     # oxlint
 
 ## Editing content
 
-All the text lives in `src/data.js`: links, project details, metrics and skills. The charts in the About section are in `src/assets/figures/`.
+All the text lives in `src/data.js`: links, project details, metrics and skills. The lab notes are in `src/labNotes.js`. The charts in the About section are in `src/assets/figures/`.
 
 Two demos read small JSON files in `src/assets/data/`. To rebuild them after the projects' results change:
 

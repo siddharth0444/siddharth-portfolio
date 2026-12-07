@@ -1,22 +1,25 @@
+import { useState } from 'react'
 import { projects } from '../data.js'
 import { ArrowUpRight } from '../icons.jsx'
 import BankGame from './BankGame.jsx'
 import CityPicker from './CityPicker.jsx'
 import DeckhandReplay from './DeckhandReplay.jsx'
+import LabNotes from './LabNotes.jsx'
 import './Projects.css'
 
+// Labels are what the trained SupportIQ model returns for these tickets
 function TicketPreview() {
   const tickets = [
     { text: 'Charged twice for my order, need refund asap', intent: 'Billing', mood: 'Negative', urgent: true },
-    { text: 'How do I change my delivery address?', intent: 'Account', mood: 'Neutral' },
-    { text: 'App crashes every time I open checkout', intent: 'Bug', mood: 'Negative', urgent: true },
+    { text: 'How do I update the email on my account?', intent: 'Account', mood: 'Neutral' },
+    { text: 'The app crashes when I open checkout, fix asap', intent: 'Technical', mood: 'Neutral', urgent: true },
   ]
 
   return (
-    <div className="tickets" role="img" aria-label="Illustration of SupportIQ labelling three tickets with intent, sentiment and an urgent flag">
+    <div className="tickets" role="img" aria-label="Three tickets labelled by SupportIQ with intent, sentiment and an urgent flag">
       <div className="tickets__bar">
         <span className="mono-label">supportiq / triage</span>
-        <span className="mono-label tickets__tag">illustrative</span>
+        <span className="mono-label tickets__tag">real output</span>
       </div>
       {tickets.map((ticket) => (
         <div className="tickets__row" key={ticket.text}>
@@ -58,7 +61,7 @@ function uncoverFocus(event) {
   if (event.target.getBoundingClientRect().bottom > next.getBoundingClientRect().top) scrollToCard(card, 'instant')
 }
 
-function ProjectCard({ project, index }) {
+function ProjectCard({ project, index, onOpenNotes }) {
   const number = String(index + 1).padStart(2, '0')
   const Demo = demos[project.visual]
 
@@ -91,6 +94,9 @@ function ProjectCard({ project, index }) {
         <p className="project__stack">{project.stack.join(' · ')}</p>
 
         <div className="project__links">
+          <button type="button" className="project__notes mono-label" aria-label={`Lab notes for ${project.title}`} onClick={onOpenNotes}>
+            Lab notes
+          </button>
           <a href={project.code} target="_blank" rel="noreferrer" className="mono-label">
             View code <ArrowUpRight />
           </a>
@@ -112,6 +118,8 @@ function ProjectCard({ project, index }) {
 }
 
 export default function Projects() {
+  const [openProject, setOpenProject] = useState(null)
+
   return (
     <section className="projects" id="projects" aria-labelledby="projects-title">
       <div className="projects__head">
@@ -123,9 +131,11 @@ export default function Projects() {
 
       <div className="projects__stack">
         {projects.map((project, index) => (
-          <ProjectCard key={project.id} project={project} index={index} />
+          <ProjectCard key={project.id} project={project} index={index} onOpenNotes={() => setOpenProject(project)} />
         ))}
       </div>
+
+      {openProject && <LabNotes project={openProject} onClose={() => setOpenProject(null)} />}
     </section>
   )
 }

@@ -1,0 +1,239 @@
+/* A notebook page that slides in from the right */
+html:has(.notes[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.notes {
+  width: min(620px, 100%);
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-left: 2px solid var(--line);
+  color: var(--ink);
+  background: var(--paper);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  animation: notes-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.notes::backdrop {
+  background: rgba(29, 27, 25, 0.55);
+}
+
+/* Red margin line and punched holes, like a page torn from a notebook */
+.notes__page {
+  min-height: 100%;
+  padding: 0 32px 40px 76px;
+  background-image:
+    linear-gradient(90deg, transparent 56px, #eba393 56px, #eba393 58px, transparent 58px),
+    radial-gradient(circle at 28px 60px, #8d8d8d 0 8px, transparent 9px);
+  background-size: 100% 100%, 100% 180px;
+}
+
+.notes p {
+  margin: 0;
+}
+
+.notes section {
+  margin-top: 28px;
+}
+
+.notes__head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0 14px;
+  border-bottom: 2px solid var(--line);
+  background: var(--paper);
+}
+
+.notes__head h2 {
+  margin: 4px 0 0;
+  font-size: 32px;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.notes__close {
+  flex: none;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid var(--line);
+  color: var(--ink);
+  background: #fff;
+  cursor: pointer;
+}
+
+.notes__close:hover {
+  background: var(--yellow);
+}
+
+.notes h3 {
+  margin: 0 0 6px;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.notes__question {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* Pipeline */
+.notes__steps {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.notes__step {
+  position: relative;
+  padding: 0 0 18px 44px;
+  line-height: 1.45;
+  counter-increment: step;
+}
+
+.notes__step::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--line);
+  border-radius: 48% 52% 55% 45% / 52% 46% 54% 48%;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.notes__step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 28px;
+  bottom: 0;
+  left: 14px;
+  border-left: 2px dashed var(--line);
+}
+
+.notes__step h4 {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  font-size: 17px;
+  line-height: 28px;
+}
+
+.notes__step > p {
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+/* The step that could have gone wrong, circled in red pen */
+.notes__step--risk::before {
+  color: #fff;
+  background: #b83a17;
+}
+
+.notes__step--risk svg {
+  position: absolute;
+  top: -6px;
+  left: -14px;
+  width: calc(100% + 28px);
+  height: 40px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.notes__step--risk path {
+  fill: none;
+  stroke: #d23f1a;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: notes-circle 0.7s 0.45s ease-out backwards;
+}
+
+.notes__step > .notes__risk {
+  margin: 8px 0 4px;
+  color: #b83a17;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.notes__twist {
+  padding: 16px 18px 18px;
+  background: var(--yellow);
+  box-shadow: var(--shadow);
+  transform: rotate(-0.6deg);
+}
+
+.notes__twist p,
+.notes__limits {
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.notes__limits {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.notes__limits li + li {
+  margin-top: 6px;
+}
+
+.notes__limits li::marker {
+  content: '✗  ';
+  color: #b83a17;
+  font-weight: 700;
+}
+
+.notes__code {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 28px;
+  padding-bottom: 3px;
+  border-bottom: 2px solid currentColor;
+  text-decoration: none;
+}
+
+@keyframes notes-in {
+  from { transform: translateX(100%); }
+}
+
+@keyframes notes-circle {
+  from { stroke-dashoffset: 1; opacity: 0; }
+  1% { opacity: 1; }
+}
+
+@media (max-width: 560px) {
+  .notes {
+    border-left: 0;
+  }
+
+  .notes__page {
+    padding: 0 16px 32px;
+    background-image: none;
+  }
+
+  .notes__head h2 {
+    font-size: 26px;
+  }
+}
