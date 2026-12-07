@@ -1,0 +1,25 @@
+/* One handwritten line between About and Projects */
+.belief {
+  max-width: 900px;
+  margin: 0 auto 104px;
+  padding: 0 24px;
+  font-family: var(--hand);
+  font-size: clamp(38px, 6vw, 70px);
+  font-weight: 700;
+  line-height: 1.02;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Red pen underline */
+.belief span {
+  white-space: nowrap;
+  text-decoration: underline wavy #d23f1a 3px;
+  text-underline-offset: 0.14em;
+}
+
+@media (max-width: 720px) {
+  .belief {
+    margin-bottom: 72px;
+  }
+}
