@@ -54,8 +54,8 @@
 
 .degree__title {
   margin: 18px 0 0;
-  font-family: var(--display);
-  font-size: 34px;
+  font-size: 36px;
+  letter-spacing: -0.03em;
   line-height: 1;
 }
 
