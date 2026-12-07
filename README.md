@@ -9,6 +9,7 @@ Personal portfolio for my Data Science and Machine Learning work. It's a single-
 - **Projects:** each card has its key result metrics, a chart or demo built from the project's own results, and links to the code and live demo.
   - Credit Risk Scorer, with a "You be the bank" demo: drag the risk threshold and try to match the model's pick on 6,000 test customers
   - India Air Quality Analysis
+  - Deckhand, with a replay of its phone-to-Mac approval flow
   - SupportIQ
 - **Contact:** email, LinkedIn and GitHub.
 

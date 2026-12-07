@@ -2,6 +2,7 @@ import aqiLockdown from '../assets/figures/aqi-lockdown-overview.png'
 import { projects } from '../data.js'
 import { ArrowUpRight } from '../icons.jsx'
 import BankGame from './BankGame.jsx'
+import DeckhandReplay from './DeckhandReplay.jsx'
 import './Projects.css'
 
 const figures = { aqiLockdown }
@@ -33,7 +34,7 @@ function TicketPreview() {
   )
 }
 
-const demos = { bank: BankGame, tickets: TicketPreview }
+const demos = { bank: BankGame, deckhand: DeckhandReplay, tickets: TicketPreview }
 
 function ProjectCard({ project, index }) {
   const number = String(index + 1).padStart(2, '0')

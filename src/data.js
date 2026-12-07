@@ -42,6 +42,18 @@ export const projects = [
     theme: 'yellow',
   },
   {
+    id: 'deckhand',
+    status: 'Working prototype',
+    title: 'Deckhand',
+    tagline:
+      'An AI agent you text from your iPhone to get things done on your Mac. Claude plans the steps, and anything risky waits until you tap Approve.',
+    metrics: ['Human in the loop', 'One-folder file access', '26 tests'],
+    stack: ['TypeScript', 'React Native', 'Electron', 'WebSockets', 'Claude API'],
+    visual: 'deckhand',
+    code: 'https://github.com/siddharth0444/deckhand',
+    theme: 'mint',
+  },
+  {
     id: 'supportiq',
     status: 'MVP in progress',
     title: 'SupportIQ',
