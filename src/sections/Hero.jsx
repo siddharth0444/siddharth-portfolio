@@ -1,4 +1,5 @@
 import { ArrowUpRight } from '../icons.jsx'
+import HeroFit from './HeroFit.jsx'
 import './Hero.css'
 
 export default function Hero() {
@@ -44,6 +45,8 @@ export default function Hero() {
           <span className="note hero__note hero__note--tilt" style={{ background: 'var(--mint)' }}>Jaipur, IN</span>
         </div>
       </div>
+
+      <HeroFit />
 
       <p className="hero__headline">
         I turn messy data into <span className="nowrap">models<span className="hero__icon hero__icon--target" aria-hidden="true" /></span>{' '}

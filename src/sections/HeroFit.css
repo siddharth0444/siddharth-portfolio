@@ -1,0 +1,111 @@
+/* Scattered dots that settle into a least-squares fit */
+.fit {
+  position: relative;
+  container-type: inline-size;
+  width: min(700px, 100%);
+  height: 86px;
+  margin: 10px auto 0;
+}
+
+/* Sits behind the hero text while the dots fly in (.hero isolates the layer) */
+.fit__plot {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.fit__plot i {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border: 1.5px solid var(--line);
+  border-radius: 50%;
+  animation: fit-settle 1.7s both;
+}
+
+.fit__line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: fit-draw 0.6s 1.75s ease-out both;
+}
+
+.fit__line line {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.fit__button {
+  position: absolute;
+  right: 0;
+  bottom: -10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0 4px;
+  border: 0;
+  color: var(--ink);
+  background: none;
+  cursor: pointer;
+}
+
+.fit__button .hand {
+  font-size: 19px;
+}
+
+.fit__button:hover .hand {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.fit__r2 {
+  padding: 2px 6px;
+  background: var(--yellow);
+  font: 700 11px var(--mono);
+}
+
+@keyframes fit-settle {
+  0% {
+    opacity: 0;
+    transform: translate(var(--from-x), var(--from-y)) scale(0.4);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(var(--from-x), var(--from-y));
+  }
+  45% {
+    transform: translate(var(--from-x), var(--from-y));
+    animation-timing-function: cubic-bezier(0.3, 1.25, 0.5, 1);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes fit-draw {
+  from { clip-path: inset(-20px 100% -20px 0); }
+  to { clip-path: inset(-20px 0 -20px 0); }
+}
+
+@media (max-width: 720px) {
+  .fit {
+    height: 84px;
+    margin-bottom: 36px;
+  }
+
+  .fit__plot i {
+    width: 8px;
+    height: 8px;
+  }
+
+  .fit__button {
+    bottom: -40px;
+    min-height: 44px;
+  }
+}
