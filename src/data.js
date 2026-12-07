@@ -22,9 +22,7 @@ export const projects = [
       'Predicts which credit card customers will miss next month’s payment, explains every score, and sets the flag threshold by what each mistake costs. Built on 30,000 real customers.',
     metrics: ['ROC-AUC 0.780', '27% lower cost', '72% of defaulters caught'],
     stack: ['Python', 'scikit-learn', 'Pandas', 'Streamlit', 'pytest'],
-    figure: 'creditCost',
-    figureAlt:
-      'Cost per customer at each decision threshold. The model reaches its lowest cost, 0.55, at threshold 0.17, well below flagging everyone or no one.',
+    visual: 'bank',
     code: 'https://github.com/siddharth0444/credit-risk-scorer',
     demo: 'https://credit-risk-scorer-h3p79hjdzkyvnondvpcp95.streamlit.app/',
     theme: 'dark',
@@ -51,6 +49,7 @@ export const projects = [
       'Reads support tickets, predicts their intent and sentiment, and flags the urgent ones for triage, served through FastAPI and a Streamlit dashboard.',
     metrics: ['TF-IDF + LogReg', 'Batch CSV API', 'CI passing'],
     stack: ['Python', 'scikit-learn', 'FastAPI', 'Streamlit', 'Plotly'],
+    visual: 'tickets',
     note: 'Trained on synthetic demo data for now. A human-labelled benchmark is next.',
     code: 'https://github.com/siddharth0444/supportiq-customer-support-intelligence',
     theme: 'blue',

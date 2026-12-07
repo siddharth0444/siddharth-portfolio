@@ -6,8 +6,8 @@ Personal portfolio for my Data Science and Machine Learning work. It's a single-
 
 - **Hero:** who I am, what I do, and the roles I'm open to.
 - **About:** a short intro, real charts from my projects, and the tools I use.
-- **Projects:** each card has its key result metrics, a chart from the project's own analysis, and links to the code and live demo.
-  - Credit Risk Scorer
+- **Projects:** each card has its key result metrics, a chart or demo built from the project's own results, and links to the code and live demo.
+  - Credit Risk Scorer, with a "You be the bank" demo: drag the risk threshold and try to match the model's pick on 6,000 test customers
   - India Air Quality Analysis
   - SupportIQ
 - **Contact:** email, LinkedIn and GitHub.
@@ -28,3 +28,9 @@ npm run lint     # oxlint
 ## Editing content
 
 All the text lives in `src/data.js`: links, project details, metrics and skills. Project charts are in `src/assets/figures/`.
+
+The threshold demo reads `src/assets/data/credit-curve.json`. To rebuild it after retraining the model:
+
+```bash
+node scripts/build-credit-curve.mjs path/to/credit-risk-scorer/reports/tables/predictions.csv
+```

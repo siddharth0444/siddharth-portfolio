@@ -1,10 +1,10 @@
-import creditCost from '../assets/figures/credit-cost-curve.png'
 import aqiLockdown from '../assets/figures/aqi-lockdown-overview.png'
 import { projects } from '../data.js'
 import { ArrowUpRight } from '../icons.jsx'
+import BankGame from './BankGame.jsx'
 import './Projects.css'
 
-const figures = { creditCost, aqiLockdown }
+const figures = { aqiLockdown }
 
 function TicketPreview() {
   const tickets = [
@@ -33,8 +33,11 @@ function TicketPreview() {
   )
 }
 
+const demos = { bank: BankGame, tickets: TicketPreview }
+
 function ProjectCard({ project, index }) {
   const number = String(index + 1).padStart(2, '0')
+  const Demo = demos[project.visual]
 
   return (
     <article className={`project project--${project.theme}`} style={{ '--i': index }} aria-labelledby={`${project.id}-title`}>
@@ -72,11 +75,7 @@ function ProjectCard({ project, index }) {
       <div className="project__visual">
         <span className="tape tape--left" aria-hidden="true" />
         <span className="tape tape--right" aria-hidden="true" />
-        {project.figure ? (
-          <img src={figures[project.figure]} alt={project.figureAlt} loading="lazy" />
-        ) : (
-          <TicketPreview />
-        )}
+        {Demo ? <Demo /> : <img src={figures[project.figure]} alt={project.figureAlt} loading="lazy" />}
       </div>
     </article>
   )
