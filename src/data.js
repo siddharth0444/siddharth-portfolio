@@ -35,9 +35,7 @@ export const projects = [
       'Did the 2020 lockdown really clean India’s air? A difference-in-differences study of 26 cities that corrects for pre-existing trends instead of a naive before-and-after.',
     metrics: ['NO₂ −39%', 'PM2.5 −33%', 'Robust to 6 alt. specs'],
     stack: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'pytest'],
-    figure: 'aqiLockdown',
-    figureAlt:
-      'Bar chart comparing a simple 2020 versus 2019 change with the trend-adjusted lockdown effect: PM2.5 down 33 percent and NO2 down 39 percent in the typical city.',
+    visual: 'city',
     code: 'https://github.com/siddharth0444/india-air-quality-analysis',
     theme: 'yellow',
   },

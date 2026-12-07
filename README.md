@@ -6,9 +6,9 @@ Personal portfolio for my Data Science and Machine Learning work. It's a single-
 
 - **Hero:** who I am, what I do, and the roles I'm open to, with scattered dots that settle into a real least-squares fit.
 - **About:** a short intro, real charts from my projects, and the tools I use.
-- **Projects:** each card has its key result metrics, a chart or demo built from the project's own results, and links to the code and live demo.
+- **Projects:** each card has its key result metrics, an interactive demo or preview based on the project's own results, and links to the code and live demo.
   - Credit Risk Scorer, with a "You be the bank" demo: drag the risk threshold and try to match the model's pick on 6,000 test customers
-  - India Air Quality Analysis
+  - India Air Quality Analysis, with a "Pick your city" demo of the lockdown's effect on NO₂ in 12 cities
   - Deckhand, with a replay of its phone-to-Mac approval flow
   - SupportIQ
 - **Contact:** email, LinkedIn and GitHub.
@@ -28,10 +28,11 @@ npm run lint     # oxlint
 
 ## Editing content
 
-All the text lives in `src/data.js`: links, project details, metrics and skills. Project charts are in `src/assets/figures/`.
+All the text lives in `src/data.js`: links, project details, metrics and skills. The charts in the About section are in `src/assets/figures/`.
 
-The threshold demo reads `src/assets/data/credit-curve.json`. To rebuild it after retraining the model:
+Two demos read small JSON files in `src/assets/data/`. To rebuild them after the projects' results change:
 
 ```bash
 node scripts/build-credit-curve.mjs path/to/credit-risk-scorer/reports/tables/predictions.csv
+node scripts/build-no2-cities.mjs path/to/india-air-quality-analysis/reports/tables/lockdown_by_city_NO2.csv
 ```

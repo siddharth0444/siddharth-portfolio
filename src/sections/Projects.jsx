@@ -1,11 +1,9 @@
-import aqiLockdown from '../assets/figures/aqi-lockdown-overview.png'
 import { projects } from '../data.js'
 import { ArrowUpRight } from '../icons.jsx'
 import BankGame from './BankGame.jsx'
+import CityPicker from './CityPicker.jsx'
 import DeckhandReplay from './DeckhandReplay.jsx'
 import './Projects.css'
-
-const figures = { aqiLockdown }
 
 function TicketPreview() {
   const tickets = [
@@ -34,7 +32,7 @@ function TicketPreview() {
   )
 }
 
-const demos = { bank: BankGame, deckhand: DeckhandReplay, tickets: TicketPreview }
+const demos = { bank: BankGame, city: CityPicker, deckhand: DeckhandReplay, tickets: TicketPreview }
 
 // Stuck cards report their stuck position, so work out where a card sits in the
 // normal flow from its place in the stack. All stacked cards share one height.
@@ -107,7 +105,7 @@ function ProjectCard({ project, index }) {
       <div className="project__visual">
         <span className="tape tape--left" aria-hidden="true" />
         <span className="tape tape--right" aria-hidden="true" />
-        {Demo ? <Demo /> : <img src={figures[project.figure]} alt={project.figureAlt} loading="lazy" />}
+        <Demo />
       </div>
     </article>
   )
