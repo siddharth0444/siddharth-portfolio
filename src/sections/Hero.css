@@ -185,8 +185,8 @@
 }
 
 .hero__badge strong {
-  font-family: var(--display);
-  font-size: 20px;
+  font-size: 21px;
+  letter-spacing: -0.02em;
 }
 
 .hero__badge span {
