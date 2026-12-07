@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { projects } from '../data.js'
 import { ArrowUpRight } from '../icons.jsx'
+import { scrollToCard } from '../scrollToCard.js'
 import BankGame from './BankGame.jsx'
 import CityPicker from './CityPicker.jsx'
 import DeckhandReplay from './DeckhandReplay.jsx'
@@ -36,21 +37,6 @@ function TicketPreview() {
 }
 
 const demos = { bank: BankGame, city: CityPicker, deckhand: DeckhandReplay, tickets: TicketPreview }
-
-// Stuck cards report their stuck position, so work out where a card sits in the
-// normal flow from its place in the stack. All stacked cards share one height.
-function scrollToCard(card, behavior) {
-  const stack = card.parentElement
-  const { position, top } = getComputedStyle(card)
-
-  if (position !== 'sticky') {
-    card.scrollIntoView({ behavior })
-    return
-  }
-  const index = [...stack.children].indexOf(card)
-  const step = card.offsetHeight + parseFloat(getComputedStyle(stack).rowGap)
-  window.scrollTo({ top: window.scrollY + stack.getBoundingClientRect().top + index * step - parseFloat(top), behavior })
-}
 
 // Tabbing with the keyboard can land on a control hidden under a later card
 function uncoverFocus(event) {

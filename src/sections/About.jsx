@@ -1,6 +1,6 @@
 import importanceFigure from '../assets/figures/credit-importance.png'
 import diwaliFigure from '../assets/figures/aqi-diwali-profiles.png'
-import { skills } from '../data.js'
+import Skills from './Skills.jsx'
 import './About.css'
 
 function Polaroid({ src, alt, caption, side }) {
@@ -32,7 +32,7 @@ export default function About() {
           <p className="hand about__text">
             I’m a data scientist who gets a little too excited about turning raw data into a clear answer.
             <span className="about__spark" aria-hidden="true"> ✦ </span>
-            I care about the boring-but-important parts: honest baselines, leakage checks, calibration, and writing down what a model <u>can’t</u> do.
+            I care about the boring-but-important parts: honest baselines, leakage checks, and probabilities you can <u>trust</u>.
           </p>
           <p className="about__plain">
             BTech CSE graduate (2026) with two data science internships behind me, at Cognifyz and Upflairs. Available to join immediately. Every project below ships with tests, CI and a write-up of its limits.
@@ -47,18 +47,7 @@ export default function About() {
         />
       </div>
 
-      <ul className="skills" aria-label="Skills and tools">
-        {skills.map((skill) => (
-          <li key={skill.name} className="skills__item">
-            <span className="brush" style={{ background: `var(--${skill.color})`, color: skill.dark ? '#fff' : 'var(--ink)' }}>
-              {skill.name}
-            </span>
-            <span className="brush brush--icon" style={{ background: `var(--${skill.color})` }} aria-hidden="true">
-              {skill.icon}
-            </span>
-          </li>
-        ))}
-      </ul>
+      <Skills />
     </section>
   )
 }

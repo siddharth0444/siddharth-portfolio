@@ -1,0 +1,140 @@
+/* Brush-stroke skill tags, with the projects that back each one up */
+.skills {
+  max-width: 860px;
+  margin: 56px auto 0;
+  text-align: center;
+}
+
+.skills p {
+  margin: 0;
+}
+
+.skills .skills__hint {
+  margin-bottom: 14px;
+  font-size: 22px;
+}
+
+.skills__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skills__item {
+  display: flex;
+  gap: 6px;
+  padding: 3px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.skills__list li:nth-child(odd) .skills__item { transform: rotate(-1.2deg); }
+.skills__list li:nth-child(even) .skills__item { transform: rotate(1deg); }
+.skills__list .skills__item:hover { transform: rotate(0) scale(1.04); }
+
+.skills__list li .skills__item[aria-pressed='true'] {
+  border-bottom-color: var(--ink);
+  transform: none;
+}
+
+.brush {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 18px;
+  font-size: 17px;
+  font-weight: 600;
+  clip-path: polygon(2% 6%, 6% 0, 50% 4%, 94% 0, 99% 8%, 97% 50%, 100% 94%, 92% 100%, 50% 96%, 5% 100%, 0 92%, 3% 50%);
+}
+
+.brush--icon {
+  justify-content: center;
+  width: 42px;
+  padding: 9px 0;
+  font-size: 18px;
+}
+
+/* Tall enough for the longest list, so the page doesn't jump between skills */
+.skills__proof {
+  max-width: 640px;
+  min-height: 192px;
+  margin: 22px auto 0;
+  padding: 16px 20px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  box-shadow: 4px 4px 0 var(--line);
+  text-align: left;
+}
+
+.skills__proof ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skills__proof li {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 12px;
+  align-items: center;
+  min-height: 34px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.skills__proof li button {
+  padding: 4px 0;
+  border: 0;
+  color: var(--blue);
+  background: none;
+  font: 600 15px var(--sans);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.skills__proof li button:hover {
+  color: var(--ink);
+}
+
+.skills .skills__also {
+  margin-top: 16px;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+/* Compact tags on phones, so the proof stays in view when you tap one */
+@media (max-width: 560px) {
+  .skills__list {
+    gap: 4px 2px;
+  }
+
+  .brush {
+    min-height: 40px;
+    padding: 8px 13px;
+    font-size: 15px;
+  }
+
+  .brush--icon {
+    display: none;
+  }
+
+  .skills__proof {
+    min-height: 340px;
+    padding: 16px;
+  }
+
+  .skills__proof li {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-bottom: 8px;
+  }
+}
