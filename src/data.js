@@ -66,83 +66,15 @@ export const projects = [
   },
 ]
 
-// `proof` lists the projects that use each skill, by project id
 export const skills = [
-  {
-    name: 'Python',
-    icon: '🐍',
-    color: 'yellow',
-    proof: [
-      { project: 'credit-risk', how: 'Training pipeline and web app' },
-      { project: 'air-quality', how: 'Analysis package and notebooks' },
-      { project: 'supportiq', how: 'Model, API and dashboard' },
-    ],
-  },
-  {
-    name: 'Pandas & NumPy',
-    icon: '🐼',
-    color: 'green',
-    dark: true,
-    proof: [
-      { project: 'credit-risk', how: 'Features from six months of bills and payments' },
-      { project: 'air-quality', how: 'Daily readings from 26 cities, gaps and faults included' },
-      { project: 'supportiq', how: 'Ticket CSV checks and cleaning (Pandas)' },
-    ],
-  },
-  {
-    name: 'scikit-learn',
-    icon: '🧠',
-    color: 'pink',
-    dark: true,
-    proof: [
-      { project: 'credit-risk', how: 'Gradient boosting, tuned and cross-validated' },
-      { project: 'supportiq', how: 'Text classification with logistic regression' },
-    ],
-  },
-  {
-    name: 'Statistics & causal inference',
-    icon: '📊',
-    color: 'blue',
-    dark: true,
-    proof: [
-      { project: 'air-quality', how: 'Difference-in-differences with bootstrap ranges' },
-      { project: 'credit-risk', how: 'Calibration checks and a cost-based threshold' },
-    ],
-  },
-  {
-    name: 'NLP (TF-IDF)',
-    icon: '💬',
-    color: 'mint',
-    proof: [{ project: 'supportiq', how: 'Predicts what each support ticket is about' }],
-  },
-  {
-    name: 'FastAPI & Streamlit',
-    icon: '⚡',
-    color: 'yellow',
-    proof: [
-      { project: 'supportiq', how: 'Prediction API and a dashboard' },
-      { project: 'credit-risk', how: 'Live Streamlit app that explains each score' },
-    ],
-  },
-  {
-    name: 'AI agents & TypeScript',
-    icon: '🤖',
-    color: 'blue',
-    dark: true,
-    proof: [{ project: 'deckhand', how: 'Agent loop, approvals, and the iPhone and Mac apps' }],
-  },
-  {
-    name: 'Testing & CI',
-    icon: '✅',
-    color: 'green',
-    dark: true,
-    proof: [
-      { project: 'credit-risk', how: '32 pytest tests, including the app' },
-      { project: 'air-quality', how: 'pytest, using made-up data with known answers' },
-      { project: 'deckhand', how: '26 tests, including attempts to escape the folder' },
-      { project: 'supportiq', how: 'pytest for the API, text cleaning and rules' },
-    ],
-  },
+  { name: 'Python & SQL', icon: '🐍', color: 'yellow' },
+  { name: 'Pandas & NumPy', icon: '🐼', color: 'green', dark: true },
+  { name: 'scikit-learn', icon: '🧠', color: 'pink', dark: true },
+  { name: 'Statistics & causal inference', icon: '📊', color: 'blue', dark: true },
+  { name: 'NLP (TF-IDF)', icon: '💬', color: 'mint' },
+  { name: 'FastAPI & Streamlit', icon: '⚡', color: 'yellow' },
+  { name: 'AI agents & TypeScript', icon: '🤖', color: 'blue', dark: true },
+  { name: 'Testing & CI', icon: '✅', color: 'green', dark: true },
 ]
 
 export const experience = [

@@ -5,7 +5,7 @@ Personal portfolio for my Data Science and Machine Learning work. It's a single-
 ## What's on the page
 
 - **Hero:** who I am, what I do, and the roles I'm open to, with scattered dots that settle into a real least-squares fit.
-- **About:** a short intro, real charts from my projects, and skills you can tap to see which projects used them.
+- **About:** a short intro, real charts from my projects, and the tools I use.
 - **Projects:** each card has its key result metrics, an interactive demo or preview based on the project's own results, links to the code and live demo, and a "Lab notes" page covering how it works, where it could have gone wrong and what it can't do.
   - Credit Risk Scorer, with a "You be the bank" demo: drag the risk threshold and try to match the model's pick on 6,000 test customers
   - India Air Quality Analysis, with a "Pick your city" demo of the lockdown's effect on NO₂ in 12 cities
