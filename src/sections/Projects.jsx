@@ -36,13 +36,44 @@ function TicketPreview() {
 
 const demos = { bank: BankGame, deckhand: DeckhandReplay, tickets: TicketPreview }
 
+// Stuck cards report their stuck position, so work out where a card sits in the
+// normal flow from its place in the stack. All stacked cards share one height.
+function scrollToCard(card, behavior) {
+  const stack = card.parentElement
+  const { position, top } = getComputedStyle(card)
+
+  if (position !== 'sticky') {
+    card.scrollIntoView({ behavior })
+    return
+  }
+  const index = [...stack.children].indexOf(card)
+  const step = card.offsetHeight + parseFloat(getComputedStyle(stack).rowGap)
+  window.scrollTo({ top: window.scrollY + stack.getBoundingClientRect().top + index * step - parseFloat(top), behavior })
+}
+
+// Tabbing with the keyboard can land on a control hidden under a later card
+function uncoverFocus(event) {
+  const card = event.currentTarget
+  const next = card.nextElementSibling
+  if (!next || getComputedStyle(card).position !== 'sticky' || !event.target.matches(':focus-visible')) return
+
+  if (event.target.getBoundingClientRect().bottom > next.getBoundingClientRect().top) scrollToCard(card, 'instant')
+}
+
 function ProjectCard({ project, index }) {
   const number = String(index + 1).padStart(2, '0')
   const Demo = demos[project.visual]
 
   return (
-    <article className={`project project--${project.theme}`} style={{ '--i': index }} aria-labelledby={`${project.id}-title`}>
-      <span className="project__tab mono-label">✦ Project {number}</span>
+    <article className={`project project--${project.theme}`} style={{ '--i': index }} aria-labelledby={`${project.id}-title`} onFocus={uncoverFocus}>
+      <button
+        type="button"
+        className="project__tab mono-label"
+        aria-label={`Project ${number}: go to ${project.title}`}
+        onClick={(event) => scrollToCard(event.currentTarget.parentElement, 'auto')}
+      >
+        ✦ Project {number}
+      </button>
 
       <div className="project__copy">
         <p className="mono-label project__status">

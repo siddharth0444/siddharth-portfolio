@@ -39,6 +39,7 @@
 
   position: relative;
   z-index: calc(var(--i) + 1);
+  scroll-margin-top: 32px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   gap: 40px;
@@ -76,9 +77,22 @@
   bottom: 100%;
   left: calc(var(--i) * 24%);
   padding: 14px 44px 12px 22px;
+  border: 0;
   color: var(--card-ink);
   background: var(--card);
   clip-path: polygon(0 0, calc(100% - 32px) 0, 100% 100%, 0 100%);
+  cursor: pointer;
+}
+
+.project__tab:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Inside the tab, because clip-path would cut off an outer ring */
+.project .project__tab:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -7px;
 }
 
 .project--dark .project__tab {
@@ -263,5 +277,25 @@
 
   .projects__head {
     margin-bottom: 56px;
+  }
+}
+
+/* Cards slide over each other like folders, with every tab left showing.
+   Only where a whole card fits on screen, so no part of a demo gets covered early. */
+@media (min-width: 1200px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
+  .projects__stack {
+    grid-auto-rows: 1fr;
+    row-gap: 120px;
+  }
+
+  .project {
+    position: sticky;
+    top: 104px; /* nav bar + folder tab */
+    align-content: center;
+  }
+
+  .project + .project {
+    margin-top: 0;
+    box-shadow: 0 -14px 28px -18px rgba(29, 27, 25, 0.5);
   }
 }
