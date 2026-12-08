@@ -85,6 +85,14 @@ export const experience = [
     place: 'Remote',
     dates: 'Aug 2026 – Nov 2026',
     color: 'green',
+    summary: 'Supported data-driven projects from raw data to insights.',
+    points: [
+      'Collected, cleaned and prepared datasets using Python, Pandas and NumPy.',
+      'Performed exploratory data analysis to find patterns, trends and useful insights.',
+      'Applied machine learning techniques to analyze data and evaluate model performance.',
+      'Presented findings clearly and used Git to keep work organized.',
+    ],
+    skills: ['Python', 'Pandas', 'NumPy', 'Data Analysis', 'Data Cleaning', 'Machine Learning'],
   },
   {
     role: 'Data Science Intern',
