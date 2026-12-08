@@ -20,6 +20,7 @@ export default function Experience() {
               <p className="job__meta">
                 {job.type} <span aria-hidden="true">·</span> {job.place}
               </p>
+              {job.summary && <p className="job__summary">{job.summary}</p>}
               {job.points?.length > 0 && (
                 <ul className="job__points">
                   {job.points.map((point) => (
@@ -27,6 +28,7 @@ export default function Experience() {
                   ))}
                 </ul>
               )}
+              {job.skills?.length > 0 && <p className="job__skills">{job.skills.join(' · ')}</p>}
             </div>
           </li>
         ))}

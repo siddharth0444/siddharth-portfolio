@@ -88,6 +88,12 @@
   font-size: 14px;
 }
 
+.job__summary {
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
 .job__points {
   margin: 12px 0 0;
   padding-left: 18px;
@@ -97,6 +103,14 @@
 
 .job__points li + li {
   margin-top: 4px;
+}
+
+.job__skills {
+  margin: 14px 0 0;
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.6;
 }
 
 @media (max-width: 560px) {
