@@ -1,4 +1,5 @@
 import { experience } from '../data.js'
+import { duration } from '../lib/duration.js'
 import './Experience.css'
 
 export default function Experience() {
@@ -14,7 +15,9 @@ export default function Experience() {
           <li key={`${job.company}-${job.role}-${job.dates}`} className="job" style={{ '--accent': `var(--${job.color})` }}>
             <span className="job__dot" aria-hidden="true" />
             <div className="job__card">
-              <p className="mono-label job__dates">{job.dates}</p>
+              <p className="mono-label job__dates">
+                {job.dates} <span className="job__length">· {duration(job.dates)}</span>
+              </p>
               <h3 className="job__role">{job.role}</h3>
               <p className="job__company">{job.company}</p>
               <p className="job__meta">

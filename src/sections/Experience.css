@@ -113,6 +113,11 @@
   line-height: 1.6;
 }
 
+.job__length {
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
 @media (max-width: 560px) {
   .experience {
     padding: 0 20px 72px;
