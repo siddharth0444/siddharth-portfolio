@@ -10,8 +10,9 @@ import Contact from './sections/Contact.jsx'
 export default function App() {
   return (
     <div className="page">
+      <a className="skip-link" href="#main">Skip to content</a>
       <Nav />
-      <main>
+      <main id="main" tabIndex={-1}>
         <Hero />
         <About />
         <Belief />
