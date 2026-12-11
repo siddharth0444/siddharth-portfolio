@@ -33,6 +33,7 @@ export default function Nav() {
 
   return (
     <header className="nav">
+      <span className="nav__progress" aria-hidden="true" />
       <a className="nav__logo" href="#top" aria-label="Siddharth Rajak, back to top">
         S
       </a>

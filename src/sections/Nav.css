@@ -113,6 +113,31 @@
   box-shadow: 3px 3px 0 var(--line);
 }
 
+/* How far down the page you are. Browsers without scroll timelines just skip it. */
+.nav__progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .nav__progress {
+    position: absolute;
+    bottom: -1.5px;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: 3px;
+    background: var(--pink);
+    transform-origin: left;
+    animation: nav-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes nav-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
 @media (max-width: 860px) {
   .nav__dot {
     display: none;
