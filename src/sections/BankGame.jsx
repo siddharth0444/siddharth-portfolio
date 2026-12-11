@@ -1,18 +1,16 @@
 import { useState } from 'react'
 import curve from '../assets/data/credit-curve.json'
+import { costAt, noModelCost } from '../lib/bank.js'
 import './BankGame.css'
 
-const MISSED_COST = 5 // one missed defaulter costs as much as five false alarms
 const MODEL_PICK = 17 // chosen on training data, before seeing these customers
 const START = 50
 const MIN = 1
 const MAX = 99
 
 const { customers, defaulters, missed, falseAlarms } = curve
-const cost = (t) => (MISSED_COST * missed[t] + falseAlarms[t]) / customers
-const flagNobody = (MISSED_COST * defaulters) / customers
-const flagEveryone = (customers - defaulters) / customers
-const noModel = Math.min(flagNobody, flagEveryone)
+const cost = (t) => costAt(curve, t)
+const { flagNobody, flagEveryone, best: noModel } = noModelCost(curve)
 
 const percent = (value) => `${Math.round(value * 100)}%`
 
