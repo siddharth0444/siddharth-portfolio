@@ -42,6 +42,7 @@ export default function Contact() {
       <footer className="footer mono-label">
         <span>© {year} Siddharth Rajak</span>
         <span>Jaipur, Rajasthan, India</span>
+        <a href="https://github.com/siddharth0444/siddharth-portfolio" target="_blank" rel="noreferrer">Source code ↗</a>
         <a href="#top">Back to top ↑</a>
       </footer>
     </section>
