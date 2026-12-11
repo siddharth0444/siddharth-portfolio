@@ -36,6 +36,22 @@ npm test         # unit tests, with Node's built-in test runner
 
 The maths behind the demos lives in `src/lib/` as plain functions, each with a `.test.js` file next to it. Some tests also check the demo data against the page: for example, that the Credit Risk card's "27% lower cost" and "72% of defaulters caught" still match the numbers in `credit-curve.json`. GitHub Actions runs lint, tests and a build on every push.
 
+## Project layout
+
+```
+src/
+  data.js          all the page text: links, projects, experience, certifications
+  labNotes.js      the lab notes for each project
+  lib/             maths behind the demos, with tests
+  sections/        one component and one stylesheet per section
+  assets/          charts and the small JSON files the demos read
+scripts/           rebuild the demo data from each project's results
+public/            favicon, preview image, robots.txt, sitemap and 404 page
+vercel.json        security and caching headers
+```
+
+Each project's lab notes have their own link, such as `/#notes-credit-risk`, so you can send someone straight to them.
+
 ## Editing content
 
 All the text lives in `src/data.js`: links, project details, metrics and skills. The lab notes are in `src/labNotes.js`. The charts in the About section are in `src/assets/figures/`.
