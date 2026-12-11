@@ -106,7 +106,7 @@ export default function BankGame() {
           className="bank__chart"
           viewBox={`0 0 ${W} ${H}`}
           role="img"
-          aria-label="Cost per customer at each threshold. It is lowest between about 14 and 19 percent, and above 50 percent it rises past the cost of simply flagging everyone."
+          aria-label="Cost per customer at each threshold. It is lowest between about 14 and 19 percent, and above about 58 percent it rises past the cost of simply flagging everyone."
         >
           <g className="bank__baseline">
             <line x1={x(0)} x2={x(100)} y1={y(flagNobody)} y2={y(flagNobody)} />
