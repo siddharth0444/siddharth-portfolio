@@ -2,6 +2,20 @@ import { useEffect, useState } from 'react'
 
 const labels = { idle: 'Copy email', copied: 'Copied!', failed: 'Couldn’t copy' }
 
+// Older browsers, and pages not served over HTTPS, have no clipboard API
+function copyWithSelection(text) {
+  const field = document.createElement('textarea')
+  field.value = text
+  field.setAttribute('readonly', '')
+  field.style.position = 'fixed'
+  field.style.opacity = '0'
+  document.body.append(field)
+  field.select()
+  const copied = document.execCommand('copy')
+  field.remove()
+  if (!copied) throw new Error('Copy was refused')
+}
+
 export default function CopyEmail({ email }) {
   const [status, setStatus] = useState('idle')
 
@@ -13,7 +27,8 @@ export default function CopyEmail({ email }) {
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(email)
+      if (navigator.clipboard) await navigator.clipboard.writeText(email)
+      else copyWithSelection(email)
       setStatus('copied')
     } catch {
       setStatus('failed')
