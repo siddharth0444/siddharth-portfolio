@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { projects } from '../data.js'
 import { ArrowUpRight } from '../icons.jsx'
 import { scrollToCard } from '../scrollToCard.js'
@@ -103,8 +103,28 @@ function ProjectCard({ project, index, onOpenNotes }) {
   )
 }
 
+// Lab notes have their own address, e.g. /#notes-credit-risk, so they can be shared
+const NOTES_PREFIX = '#notes-'
+const projectFromHash = () => projects.find((p) => window.location.hash === NOTES_PREFIX + p.id) ?? null
+
 export default function Projects() {
-  const [openProject, setOpenProject] = useState(null)
+  const [openProject, setOpenProject] = useState(projectFromHash)
+
+  useEffect(() => {
+    const sync = () => setOpenProject(projectFromHash())
+    window.addEventListener('hashchange', sync)
+    return () => window.removeEventListener('hashchange', sync)
+  }, [])
+
+  function openNotes(project) {
+    window.history.replaceState(null, '', NOTES_PREFIX + project.id)
+    setOpenProject(project)
+  }
+
+  function closeNotes() {
+    if (window.location.hash.startsWith(NOTES_PREFIX)) window.history.replaceState(null, '', '#projects')
+    setOpenProject(null)
+  }
 
   return (
     <section className="projects" id="projects" aria-labelledby="projects-title">
@@ -117,11 +137,11 @@ export default function Projects() {
 
       <div className="projects__stack">
         {projects.map((project, index) => (
-          <ProjectCard key={project.id} project={project} index={index} onOpenNotes={() => setOpenProject(project)} />
+          <ProjectCard key={project.id} project={project} index={index} onOpenNotes={() => openNotes(project)} />
         ))}
       </div>
 
-      {openProject && <LabNotes project={openProject} onClose={() => setOpenProject(null)} />}
+      {openProject && <LabNotes key={openProject.id} project={openProject} onClose={closeNotes} />}
     </section>
   )
 }
