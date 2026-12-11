@@ -3,12 +3,12 @@ import diwaliFigure from '../assets/figures/aqi-diwali-profiles.png'
 import Skills from './Skills.jsx'
 import './About.css'
 
-function Polaroid({ src, alt, caption, side }) {
+function Polaroid({ src, alt, caption, side, width, height }) {
   return (
     <figure className={`polaroid polaroid--${side}`}>
       <span className="tape tape--left" aria-hidden="true" />
       <span className="tape tape--right" aria-hidden="true" />
-      <img src={src} alt={alt} loading="lazy" />
+      <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
       <figcaption className="hand">{caption}</figcaption>
     </figure>
   )
@@ -23,6 +23,8 @@ export default function About() {
         <Polaroid
           side="left"
           src={importanceFigure}
+          width={1626}
+          height={756}
           alt="Bar chart of the features that most drive the credit default model, led by recent payment status"
           caption="what drives default?"
         />
@@ -42,6 +44,8 @@ export default function About() {
         <Polaroid
           side="right"
           src={diwaliFigure}
+          width={1432}
+          height={575}
           alt="Daily PM2.5 from 7 days before to 7 days after Diwali, relative to a two-sided local baseline, for North and South Indian cities"
           caption="diwali, day by day"
         />
