@@ -29,7 +29,12 @@ npm install
 npm run dev      # start the dev server
 npm run build    # production build in dist/
 npm run lint     # oxlint
+npm test         # unit tests, with Node's built-in test runner
 ```
+
+## Tests
+
+The maths behind the demos lives in `src/lib/` as plain functions, each with a `.test.js` file next to it. Some tests also check the demo data against the page: for example, that the Credit Risk card's "27% lower cost" and "72% of defaulters caught" still match the numbers in `credit-curve.json`. GitHub Actions runs lint, tests and a build on every push.
 
 ## Editing content
 
