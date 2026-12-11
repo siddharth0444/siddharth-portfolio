@@ -1,0 +1,9 @@
+{
+  "name": "Siddharth Rajak — Data Science & ML",
+  "short_name": "Siddharth",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f6f4ee",
+  "theme_color": "#f6f4ee",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
