@@ -133,6 +133,13 @@
   }
 }
 
+/* Reduced motion turns every animation off, which would leave the line full width */
+@media (prefers-reduced-motion: reduce) {
+  .nav__progress {
+    display: none;
+  }
+}
+
 @keyframes nav-progress {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
