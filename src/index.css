@@ -213,3 +213,37 @@ main:focus {
     animation: none !important;
   }
 }
+
+/* Printing or saving as PDF: plain paper, no sticky nav, every card in full */
+@media print {
+  body,
+  .page {
+    background: #fff;
+  }
+
+  .page {
+    width: 100%;
+    margin: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .nav,
+  .skip-link,
+  .fit__button,
+  .project__tab,
+  .contact__copy {
+    display: none !important;
+  }
+
+  .project {
+    position: static !important;
+    break-inside: avoid;
+  }
+
+  .job,
+  .cert,
+  .degree {
+    break-inside: avoid;
+  }
+}
