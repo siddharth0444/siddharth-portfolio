@@ -1,5 +1,10 @@
 # Siddharth Rajak — Portfolio
 
+[![CI](https://github.com/siddharth0444/siddharth-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/siddharth0444/siddharth-portfolio/actions/workflows/ci.yml)
+[![Live site](https://img.shields.io/badge/live-siddharth--portfolio--navy.vercel.app-1d1b19?logo=vercel)](https://siddharth-portfolio-navy.vercel.app)
+
+[![The portfolio's link preview: I turn messy data into models people can actually use](public/og-image.png)](https://siddharth-portfolio-navy.vercel.app)
+
 Personal portfolio for my Data Science and Machine Learning work. It's a single-page React app styled like a notebook page, with sticky notes, taped polaroids and stacked folder-tab project cards.
 
 ## What's on the page
