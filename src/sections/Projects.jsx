@@ -81,10 +81,11 @@ const NOTES_PREFIX = '#notes-'
 const projectFromHash = () => projects.find((p) => window.location.hash === NOTES_PREFIX + p.id) ?? null
 
 export default function Projects() {
-  const [openProject, setOpenProject] = useState(projectFromHash)
+  const [openProject, setOpenProject] = useState(null)
 
   useEffect(() => {
     const sync = () => setOpenProject(projectFromHash())
+    sync() // the pre-rendered page can't know the address, so check it here
     window.addEventListener('popstate', sync) // Back, Forward and edited addresses
     return () => window.removeEventListener('popstate', sync)
   }, [])
