@@ -68,7 +68,7 @@
 
 .project--blue {
   --card: var(--blue);
-  --card-soft: rgba(255, 255, 255, 0.8);
+  --card-soft: rgba(255, 255, 255, 0.9);
   --tab: var(--blue);
 }
 

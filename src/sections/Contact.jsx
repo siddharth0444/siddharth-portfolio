@@ -30,7 +30,7 @@ export default function Contact() {
         </div>
 
         <div className="contact__links">
-          <a href={links.linkedin} target="_blank" rel="noreferrer" className="note" style={{ background: 'var(--pink)', color: '#fff' }}>
+          <a href={links.linkedin} target="_blank" rel="noreferrer" className="note" style={{ background: 'var(--pink)' }}>
             <LinkedInIcon /> LinkedIn <ArrowUpRight />
           </a>
           <a href={links.github} target="_blank" rel="noreferrer" className="note" style={{ background: 'var(--yellow)' }}>

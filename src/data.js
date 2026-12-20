@@ -68,13 +68,13 @@ export const projects = [
 
 export const skills = [
   { name: 'Python & SQL', icon: '🐍', color: 'yellow' },
-  { name: 'Pandas & NumPy', icon: '🐼', color: 'green', dark: true },
-  { name: 'scikit-learn', icon: '🧠', color: 'pink', dark: true },
+  { name: 'Pandas & NumPy', icon: '🐼', color: 'green' },
+  { name: 'scikit-learn', icon: '🧠', color: 'pink' },
   { name: 'Statistics & causal inference', icon: '📊', color: 'blue', dark: true },
   { name: 'NLP (TF-IDF)', icon: '💬', color: 'mint' },
   { name: 'FastAPI & Streamlit', icon: '⚡', color: 'yellow' },
   { name: 'AI agents & TypeScript', icon: '🤖', color: 'blue', dark: true },
-  { name: 'Testing & CI', icon: '✅', color: 'green', dark: true },
+  { name: 'Testing & CI', icon: '✅', color: 'green' },
 ]
 
 export const experience = [
