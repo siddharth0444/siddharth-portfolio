@@ -204,11 +204,33 @@ html:has(.notes[open]) {
   font-weight: 700;
 }
 
+.notes__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.notes__next {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid var(--line);
+  color: #fff;
+  background: var(--ink);
+  cursor: pointer;
+}
+
+.notes__next:hover {
+  color: var(--ink);
+  background: var(--yellow);
+}
+
 .notes__code {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-top: 28px;
   padding-bottom: 3px;
   border-bottom: 2px solid currentColor;
   text-decoration: none;

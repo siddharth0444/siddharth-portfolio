@@ -95,6 +95,12 @@ export default function Projects() {
     setOpenProject(project)
   }
 
+  // Replaces the address, so one press of Back still closes the notes
+  function switchNotes(project) {
+    window.history.replaceState(window.history.state, '', NOTES_PREFIX + project.id)
+    setOpenProject(project)
+  }
+
   function closeNotes() {
     if (window.location.hash.startsWith(NOTES_PREFIX)) {
       if (window.history.state?.notes) window.history.back()
@@ -118,7 +124,15 @@ export default function Projects() {
         ))}
       </div>
 
-      {openProject && <LabNotes key={openProject.id} project={openProject} onClose={closeNotes} />}
+      {openProject && (
+        <LabNotes
+          key={openProject.id}
+          project={openProject}
+          next={projects[(projects.indexOf(openProject) + 1) % projects.length]}
+          onNext={switchNotes}
+          onClose={closeNotes}
+        />
+      )}
     </section>
   )
 }

@@ -26,7 +26,7 @@ function Step({ step }) {
   )
 }
 
-export default function LabNotes({ project, onClose }) {
+export default function LabNotes({ project, next, onNext, onClose }) {
   const dialog = useRef(null)
   const notes = labNotes[project.id]
 
@@ -77,9 +77,14 @@ export default function LabNotes({ project, onClose }) {
           </ul>
         </section>
 
-        <a className="mono-label notes__code" href={project.code} target="_blank" rel="noreferrer">
-          View code <ArrowUpRight />
-        </a>
+        <footer className="notes__foot">
+          <a className="mono-label notes__code" href={project.code} target="_blank" rel="noreferrer">
+            View code <ArrowUpRight />
+          </a>
+          <button type="button" className="mono-label notes__next" onClick={() => onNext(next)}>
+            Next: {next.title} →
+          </button>
+        </footer>
       </div>
     </dialog>
   )
