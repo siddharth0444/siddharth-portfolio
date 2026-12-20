@@ -23,8 +23,8 @@ export default function About() {
         <Polaroid
           side="left"
           src={importanceFigure}
-          width={1626}
-          height={756}
+          width={1432}
+          height={575}
           alt="Bar chart of the features that most drive the credit default model, led by recent payment status"
           caption="what drives default?"
         />
@@ -44,8 +44,8 @@ export default function About() {
         <Polaroid
           side="right"
           src={diwaliFigure}
-          width={1432}
-          height={575}
+          width={1626}
+          height={756}
           alt="Daily PM2.5 from 7 days before to 7 days after Diwali, relative to a two-sided local baseline, for North and South Indian cities"
           caption="diwali, day by day"
         />
