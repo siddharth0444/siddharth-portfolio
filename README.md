@@ -15,7 +15,8 @@ Personal portfolio for my Data Science and Machine Learning work. It's a single-
   - Credit Risk Scorer, with a "You be the bank" demo: drag the risk threshold and try to match the model's pick on 6,000 test customers
   - India Air Quality Analysis, with a "Pick your city" demo of the lockdown's effect on NO₂ in 12 cities
   - Deckhand, with a replay of its phone-to-Mac approval flow
-  - SupportIQ
+  - SupportIQ, with a "Try a ticket" demo that runs the trained model in the browser
+  - Three smaller builds, linked under the main cards
 - **Contact:** email, LinkedIn and GitHub.
 
 ## Tech
@@ -27,14 +28,14 @@ React 19, Vite and plain CSS (one stylesheet per section). The fonts (Pixelify S
 ```bash
 npm install
 npm run dev      # start the dev server
-npm run build    # production build in dist/
+npm run build    # production build in dist/, with the page's HTML pre-rendered
 npm run lint     # oxlint
 npm test         # unit tests, with Node's built-in test runner
 ```
 
 ## Tests
 
-The maths behind the demos lives in `src/lib/` as plain functions, each with a `.test.js` file next to it. Some tests also check the demo data against the page: for example, that the Credit Risk card's "27% lower cost" and "72% of defaulters caught" still match the numbers in `credit-curve.json`. GitHub Actions runs lint, tests and a build on every push.
+The maths behind the demos lives in `src/lib/` as plain functions, each with a `.test.js` file next to it. Some tests also check the demo data against the page: for example, that the Credit Risk card's "27% lower cost" and "72% of defaulters caught" still match the numbers in `credit-curve.json`, and that the SupportIQ demo gives the same answers as the Python model. GitHub Actions runs lint, tests and a build on every push.
 
 ## Project layout
 
@@ -45,7 +46,7 @@ src/
   lib/             maths behind the demos, with tests
   sections/        one component and one stylesheet per section
   assets/          charts and the small JSON files the demos read
-scripts/           rebuild the demo data from each project's results
+scripts/           rebuild the demo data from each project's results, and pre-render the page
 public/            favicon, preview image, robots.txt, sitemap and 404 page
 vercel.json        security and caching headers
 ```
@@ -56,9 +57,10 @@ Each project's lab notes have their own link, such as `/#notes-credit-risk`, so 
 
 All the text lives in `src/data.js`: links, project details, metrics and skills. The lab notes are in `src/labNotes.js`. The charts in the About section are in `src/assets/figures/`.
 
-Two demos read small JSON files in `src/assets/data/`. To rebuild them after the projects' results change:
+Three demos read small JSON files in `src/assets/data/`. To rebuild them after the projects' results change:
 
 ```bash
 node scripts/build-credit-curve.mjs path/to/credit-risk-scorer/reports/tables/predictions.csv
 node scripts/build-no2-cities.mjs path/to/india-air-quality-analysis/reports/tables/lockdown_by_city_NO2.csv
+python scripts/build-supportiq-model.py path/to/supportiq-customer-support-intelligence   # needs that repo's Python environment
 ```
