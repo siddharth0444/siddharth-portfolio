@@ -114,7 +114,7 @@ export default function Projects() {
       <div className="projects__head">
         <p className="hand projects__margin">things i built</p>
         <h2 className="projects__title" id="projects-title">
-          Selected work <span className="sticker" style={{ background: 'var(--pink)' }}>real data</span>
+          Selected work <span className="sticker" style={{ background: 'var(--pink)' }}>try the demos</span>
         </h2>
       </div>
 
