@@ -20,7 +20,7 @@ Personal portfolio for my Data Science and Machine Learning work. It's a single-
 
 ## Tech
 
-React 19, Vite and plain CSS (one stylesheet per section). Fonts come from Google Fonts: Pixelify Sans, Space Grotesk, JetBrains Mono and Caveat.
+React 19, Vite and plain CSS (one stylesheet per section). The fonts (Pixelify Sans, Space Grotesk, JetBrains Mono and Caveat) are served with the site through Fontsource.
 
 ## Run locally
 
