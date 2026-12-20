@@ -1,0 +1,150 @@
+/* Live ticket triage on the SupportIQ card */
+.triage {
+  color: var(--ink);
+  background: #fbfaf6;
+  font-size: 14px;
+}
+
+.triage__bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 10px 14px;
+  border-bottom: 1.5px solid var(--rule);
+}
+
+.triage__bar .mono-label {
+  margin: 0;
+  font-size: 10px;
+}
+
+.triage__tag {
+  color: var(--ink-soft);
+}
+
+.triage__body {
+  padding: 16px 14px 12px;
+}
+
+.triage__label {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.triage__samples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.triage__samples button {
+  padding: 5px 9px;
+  border: 1.5px solid var(--line);
+  color: var(--ink);
+  background: #fff;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.triage__samples button:hover {
+  background: var(--mint);
+}
+
+.triage__samples button[aria-pressed='true'] {
+  color: #fff;
+  background: var(--ink);
+}
+
+.triage textarea {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 0;
+  color: var(--ink);
+  background: #fff;
+  font: inherit;
+  font-size: 16px; /* smaller text makes iPhones zoom in */
+  line-height: 1.4;
+  resize: none;
+}
+
+.triage textarea:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* Same height whatever the answer, so the card doesn't jump while typing */
+.triage__result,
+.triage__empty {
+  min-height: 198px;
+  margin: 12px 0 0;
+}
+
+.triage__empty {
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+
+.triage__result div {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  padding: 10px 0;
+  border-top: 1px dashed var(--frame);
+}
+
+.triage__result dt {
+  color: var(--ink-soft);
+}
+
+.triage__result dd {
+  margin: 0;
+}
+
+.triage__result b {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: capitalize;
+}
+
+.triage__result .triage__high {
+  border-color: #b83a17;
+  color: #fff;
+  background: #b83a17;
+}
+
+.triage__result .triage__medium {
+  background: var(--yellow);
+}
+
+.triage__result dd span {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.triage__rule {
+  margin: 8px 0 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+@media (max-width: 560px) {
+  .triage__samples button {
+    min-height: 44px;
+  }
+
+  .triage__result,
+  .triage__empty {
+    min-height: 236px;
+  }
+}

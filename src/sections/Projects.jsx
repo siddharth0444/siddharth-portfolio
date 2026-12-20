@@ -6,37 +6,10 @@ import BankGame from './BankGame.jsx'
 import CityPicker from './CityPicker.jsx'
 import DeckhandReplay from './DeckhandReplay.jsx'
 import LabNotes from './LabNotes.jsx'
+import TicketDemo from './TicketDemo.jsx'
 import './Projects.css'
 
-// Labels are what the trained SupportIQ model returns for these tickets
-function TicketPreview() {
-  const tickets = [
-    { text: 'Charged twice for my order, need refund asap', intent: 'Billing', mood: 'Negative', urgent: true },
-    { text: 'How do I update the email on my account?', intent: 'Account', mood: 'Neutral' },
-    { text: 'The app crashes when I open checkout, fix asap', intent: 'Technical', mood: 'Neutral', urgent: true },
-  ]
-
-  return (
-    <div className="tickets" role="img" aria-label="Three tickets labelled by SupportIQ with intent, sentiment and an urgent flag">
-      <div className="tickets__bar">
-        <span className="mono-label">supportiq / triage</span>
-        <span className="mono-label tickets__tag">real output</span>
-      </div>
-      {tickets.map((ticket) => (
-        <div className="tickets__row" key={ticket.text}>
-          <p>{ticket.text}</p>
-          <div className="tickets__labels">
-            <span>{ticket.intent}</span>
-            <span>{ticket.mood}</span>
-            {ticket.urgent && <span className="tickets__urgent">Urgent</span>}
-          </div>
-        </div>
-      ))}
-    </div>
-  )
-}
-
-const demos = { bank: BankGame, city: CityPicker, deckhand: DeckhandReplay, tickets: TicketPreview }
+const demos = { bank: BankGame, city: CityPicker, deckhand: DeckhandReplay, tickets: TicketDemo }
 
 // Tabbing with the keyboard can land on a control hidden under a later card
 function uncoverFocus(event) {
