@@ -1,8 +1,11 @@
+import { useState } from 'react'
 import { certifications, education } from '../data.js'
 import { ArrowUpRight } from '../icons.jsx'
 import './Education.css'
 
 export default function Education() {
+  const [showAll, setShowAll] = useState(false)
+
   return (
     <section className="education" id="education" aria-labelledby="education-title">
       <div className="education__head">
@@ -23,21 +26,30 @@ export default function Education() {
           <p className="hand degree__place">{education.place}</p>
         </article>
 
-        <ul className="certs" aria-label="Certifications">
-          {certifications.map((cert) => (
-            <li key={cert.title} className="cert" style={{ '--accent': `var(--${cert.color})` }}>
-              <p className="mono-label cert__issuer">
-                {cert.issuer} <span aria-hidden="true">·</span> {cert.date}
-              </p>
-              <p className="cert__title">{cert.title}</p>
-              {cert.verify && (
-                <a className="mono-label cert__verify" href={cert.verify} target="_blank" rel="noreferrer">
-                  Verify <ArrowUpRight />
-                </a>
-              )}
-            </li>
-          ))}
-        </ul>
+        <div>
+          <ul className={showAll ? 'certs' : 'certs certs--short'} aria-label="Certifications">
+            {certifications.map((cert) => (
+              <li key={cert.title} className="cert" style={{ '--accent': `var(--${cert.color})` }}>
+                <p className="mono-label cert__issuer">
+                  {cert.issuer} <span aria-hidden="true">·</span> {cert.date}
+                </p>
+                <p className="cert__title">{cert.title}</p>
+                {cert.verify && (
+                  <a className="mono-label cert__verify" href={cert.verify} target="_blank" rel="noreferrer">
+                    Verify <ArrowUpRight />
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+
+          {/* Phones only: the list is short enough to show in full on wider screens */}
+          {!showAll && (
+            <button type="button" className="mono-label certs__more" onClick={() => setShowAll(true)}>
+              Show all {certifications.length}
+            </button>
+          )}
+        </div>
       </div>
     </section>
   )
