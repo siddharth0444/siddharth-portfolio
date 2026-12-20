@@ -31,7 +31,10 @@ export default function LabNotes({ project, onClose }) {
   const notes = labNotes[project.id]
 
   useEffect(() => {
-    if (!dialog.current.open) dialog.current.showModal()
+    const element = dialog.current
+    element.showModal()
+    // Closing it, rather than just removing it, puts the focus back where it was
+    return () => element.close()
   }, [])
 
   // A click that lands on the dialog itself is a click on the backdrop
@@ -40,7 +43,7 @@ export default function LabNotes({ project, onClose }) {
   }
 
   return (
-    <dialog className="notes" ref={dialog} aria-labelledby="notes-title" onClose={onClose} onClick={closeOnBackdrop}>
+    <dialog className="notes" ref={dialog} aria-labelledby="notes-title" onClose={() => dialog.current && !dialog.current.open && onClose()} onClick={closeOnBackdrop}>
       <div className="notes__page">
         <header className="notes__head">
           <div>

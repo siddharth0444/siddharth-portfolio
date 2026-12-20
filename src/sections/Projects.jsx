@@ -85,17 +85,21 @@ export default function Projects() {
 
   useEffect(() => {
     const sync = () => setOpenProject(projectFromHash())
-    window.addEventListener('hashchange', sync)
-    return () => window.removeEventListener('hashchange', sync)
+    window.addEventListener('popstate', sync) // Back, Forward and edited addresses
+    return () => window.removeEventListener('popstate', sync)
   }, [])
 
   function openNotes(project) {
-    window.history.replaceState(null, '', NOTES_PREFIX + project.id)
+    // Its own history entry, so the Back button closes the notes instead of leaving the site
+    window.history.pushState({ notes: true }, '', NOTES_PREFIX + project.id)
     setOpenProject(project)
   }
 
   function closeNotes() {
-    if (window.location.hash.startsWith(NOTES_PREFIX)) window.history.replaceState(null, '', '#projects')
+    if (window.location.hash.startsWith(NOTES_PREFIX)) {
+      if (window.history.state?.notes) window.history.back()
+      else window.history.replaceState(null, '', '#projects') // came straight to the notes from a link
+    }
     setOpenProject(null)
   }
 
