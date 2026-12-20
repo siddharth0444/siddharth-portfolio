@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-const labels = { idle: 'Copy email', copied: 'Copied!', failed: 'Couldn’t copy' }
+const messages = { copied: 'Copied!', failed: 'Couldn’t copy' }
 
 // Older browsers, and pages not served over HTTPS, have no clipboard API
 function copyWithSelection(text) {
@@ -16,7 +16,7 @@ function copyWithSelection(text) {
   if (!copied) throw new Error('Copy was refused')
 }
 
-export default function CopyEmail({ email }) {
+export default function CopyButton({ text, label, className }) {
   const [status, setStatus] = useState('idle')
 
   useEffect(() => {
@@ -27,8 +27,8 @@ export default function CopyEmail({ email }) {
 
   async function copy() {
     try {
-      if (navigator.clipboard) await navigator.clipboard.writeText(email)
-      else copyWithSelection(email)
+      if (navigator.clipboard) await navigator.clipboard.writeText(text)
+      else copyWithSelection(text)
       setStatus('copied')
     } catch {
       setStatus('failed')
@@ -36,8 +36,8 @@ export default function CopyEmail({ email }) {
   }
 
   return (
-    <button type="button" className="button button--light contact__copy" onClick={copy}>
-      <span aria-live="polite">{labels[status]}</span>
+    <button type="button" className={className} onClick={copy}>
+      <span aria-live="polite">{messages[status] ?? label}</span>
     </button>
   )
 }

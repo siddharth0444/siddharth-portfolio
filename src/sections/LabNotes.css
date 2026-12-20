@@ -62,6 +62,13 @@ html:has(.notes[open]) {
   letter-spacing: -0.03em;
 }
 
+.notes__tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
 .notes__close {
   flex: none;
   min-height: 44px;

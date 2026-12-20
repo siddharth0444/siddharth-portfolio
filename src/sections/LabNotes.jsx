@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { labNotes } from '../labNotes.js'
 import { ArrowUpRight } from '../icons.jsx'
+import CopyButton from './CopyButton.jsx'
 import './LabNotes.css'
 
 function Step({ step }) {
@@ -50,7 +51,14 @@ export default function LabNotes({ project, next, onNext, onClose }) {
             <p className="mono-label">Lab notes</p>
             <h2 id="notes-title">{project.title}</h2>
           </div>
-          <button type="button" className="notes__close mono-label" onClick={() => dialog.current.close()}>Close</button>
+          <div className="notes__tools">
+            <CopyButton
+              text={`${window.location.origin}/#notes-${project.id}`}
+              label="Copy link"
+              className="notes__close mono-label"
+            />
+            <button type="button" className="notes__close mono-label" onClick={() => dialog.current.close()}>Close</button>
+          </div>
         </header>
 
         <section>

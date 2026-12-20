@@ -1,6 +1,6 @@
 import { links } from '../data.js'
 import { ArrowUpRight, GitHubIcon, LinkedInIcon, MailIcon } from '../icons.jsx'
-import CopyEmail from './CopyEmail.jsx'
+import CopyButton from './CopyButton.jsx'
 import './Contact.css'
 
 const year = new Date().getFullYear()
@@ -26,7 +26,7 @@ export default function Contact() {
             <span className="button__icon"><MailIcon /></span>
             {links.email}
           </a>
-          <CopyEmail email={links.email} />
+          <CopyButton text={links.email} label="Copy email" className="button button--light contact__copy" />
         </div>
 
         <div className="contact__links">
