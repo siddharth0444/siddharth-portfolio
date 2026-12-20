@@ -73,6 +73,70 @@
   border: 1px solid var(--rule);
 }
 
+.polaroid__open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+/* The chart at a readable size */
+.chart {
+  width: min(1040px, calc(100% - 24px));
+  max-width: none;
+  padding: 0;
+  border: 2px solid var(--line);
+  color: var(--ink);
+  background: #fff;
+}
+
+.chart::backdrop {
+  background: rgba(29, 27, 25, 0.55);
+}
+
+.chart__page {
+  padding: 20px;
+}
+
+.chart__scroll {
+  overflow-x: auto;
+}
+
+.polaroid .chart img {
+  min-width: 640px; /* phones scroll sideways instead of shrinking the labels */
+  border: 0;
+}
+
+.chart__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 16px;
+}
+
+.chart__foot p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.chart__foot button {
+  flex: none;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid var(--line);
+  color: var(--ink);
+  background: #fff;
+  cursor: pointer;
+}
+
+.chart__foot button:hover {
+  background: var(--yellow);
+}
+
 .polaroid figcaption {
   padding-top: 6px;
   font-size: 17px;
