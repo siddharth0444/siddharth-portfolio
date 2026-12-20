@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { links, navItems } from '../data.js'
 import { GitHubIcon, LinkedInIcon, MailIcon } from '../icons.jsx'
 import './Nav.css'
@@ -30,6 +30,16 @@ function useActiveSection() {
 
 export default function Nav() {
   const active = useActiveSection()
+  const list = useRef(null)
+
+  // On phones the links scroll sideways, so keep the highlighted one in view
+  useEffect(() => {
+    const link = list.current.querySelector('.is-active')
+    if (!link?.offsetWidth) return
+    const { left, width } = link.getBoundingClientRect()
+    const box = list.current.getBoundingClientRect()
+    list.current.scrollBy({ left: left + width / 2 - (box.left + box.width / 2) })
+  }, [active])
 
   return (
     <header className="nav">
@@ -38,7 +48,7 @@ export default function Nav() {
         S
       </a>
 
-      <nav className="nav__links" aria-label="Main navigation">
+      <nav className="nav__links" ref={list} aria-label="Main navigation">
         {navItems.map((item) => (
           <a
             key={item.href}
