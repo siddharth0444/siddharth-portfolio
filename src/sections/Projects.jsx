@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { projects } from '../data.js'
+import { moreBuilds, projects } from '../data.js'
 import { ArrowUpRight } from '../icons.jsx'
 import { scrollToCard } from '../scrollToCard.js'
 import BankGame from './BankGame.jsx'
@@ -122,6 +122,21 @@ export default function Projects() {
         {projects.map((project, index) => (
           <ProjectCard key={project.id} project={project} index={index} onOpenNotes={() => openNotes(project)} />
         ))}
+      </div>
+
+      <div className="more">
+        <h3 className="hand more__title">smaller builds</h3>
+        <ul className="more__list">
+          {moreBuilds.map((build) => (
+            <li key={build.title}>
+              <h4>{build.title}</h4>
+              <p>{build.text}</p>
+              <a className="mono-label" href={build.code} target="_blank" rel="noreferrer" aria-label={`View code for ${build.title}`}>
+                View code <ArrowUpRight />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
 
       {openProject && (

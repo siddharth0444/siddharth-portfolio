@@ -66,6 +66,24 @@ export const projects = [
   },
 ]
 
+export const moreBuilds = [
+  {
+    title: 'House Price Prediction',
+    text: 'Four models compared on 20,640 California housing blocks. Random Forest came out best, with an R² of 0.80.',
+    code: 'https://github.com/siddharth0444/house-price-prediction',
+  },
+  {
+    title: 'KBC Quiz Game',
+    text: 'A terminal quiz with a 50:50, an audience poll and safe prizes, tested on every push.',
+    code: 'https://github.com/siddharth0444/millionaire-game-python',
+  },
+  {
+    title: 'Python Calculator',
+    text: 'My first Python project, now with tests, history and one-line use from the terminal.',
+    code: 'https://github.com/siddharth0444/Python-Calculator',
+  },
+]
+
 export const skills = [
   { name: 'Python & SQL', icon: '🐍', color: 'yellow' },
   { name: 'Pandas & NumPy', icon: '🐼', color: 'green' },
