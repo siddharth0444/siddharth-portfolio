@@ -121,6 +121,26 @@
   50% { opacity: 0.35; }
 }
 
+/* The name as loose squares, drawn over the real heading while they move */
+.hero__pixels {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.06s;
+}
+
+.hero__pixels.is-on {
+  opacity: 1;
+  transition: none;
+}
+
+.hero__first.is-pixels {
+  color: transparent;
+}
+
 /* Headline */
 .hero__headline {
   max-width: 760px;

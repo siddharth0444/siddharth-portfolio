@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { wantsMotion, whenSeen } from '../motion.js'
 import './DeckhandReplay.css'
 
 // Follows Deckhand's offline demo mode: same request, same wording, one approval per file.
@@ -18,6 +19,13 @@ export default function DeckhandReplay() {
   const [answers, setAnswers] = useState([])
   const actions = useRef(null)
   const thread = useRef(null)
+  const stage = useRef(null)
+
+  // Sends the first message by itself, then waits at the approval for the visitor
+  useEffect(() => {
+    if (!wantsMotion()) return undefined
+    return whenSeen(stage.current, () => setPhase((now) => (now === 'idle' ? 'listing' : now)), 0.7)
+  }, [])
 
   useEffect(() => {
     const next = {
@@ -56,7 +64,7 @@ export default function DeckhandReplay() {
         <span className="mono-label deck__tag">Replay</span>
       </div>
 
-      <div className="deck__stage">
+      <div className="deck__stage" ref={stage}>
         <div className="deck__phone" role="group" aria-label="iPhone">
           <p className="deck__phone-title">Deckhand</p>
 

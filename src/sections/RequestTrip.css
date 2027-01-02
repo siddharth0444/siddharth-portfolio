@@ -1,0 +1,282 @@
+/* One request hopping from the phone to a finished job */
+.trip {
+  padding: 0 48px 104px;
+  text-align: center;
+}
+
+.trip__title {
+  margin: 0;
+  font-size: clamp(28px, 3.6vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.trip__head p {
+  margin: 8px 0 0;
+  color: var(--ink-soft);
+  font-size: 16px;
+}
+
+.trip__track {
+  --icon: 84px;
+  --progress: calc(var(--step) / var(--last));
+
+  position: relative;
+  max-width: 1000px;
+  margin: 52px auto 0;
+}
+
+.trip ol {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trip li {
+  position: relative;
+  padding: 0 4px;
+}
+
+/* The line between the stops: dashed first, inked as the message passes */
+.trip__rail {
+  position: absolute;
+  top: calc(var(--icon) / 2);
+  left: 10%;
+  width: 80%;
+  border-top: 2px dashed var(--frame);
+}
+
+.trip__rail::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--ink);
+  transform: scaleX(var(--progress));
+  transform-origin: 0 0;
+}
+
+.is-playing.is-moving .trip__rail::after {
+  transition: transform 0.5s cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+/* The message itself, hopping along the tops of the boxes */
+.trip__packet {
+  position: absolute;
+  top: -21px;
+  left: calc(10% + 80% * var(--progress) - 11px);
+  z-index: 2;
+  opacity: 0;
+}
+
+.is-playing .trip__packet {
+  opacity: 1;
+}
+
+.is-playing.is-moving .trip__packet {
+  transition: left 0.5s cubic-bezier(0.5, 0, 0.2, 1), top 0.5s cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.trip__packet i {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--line);
+  background: var(--red);
+  animation: trip-hop 0.5s ease-out;
+}
+
+.trip__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--icon);
+  height: var(--icon);
+  margin: 0 auto;
+  border: 2px solid var(--line);
+  background: #fff;
+  box-shadow: 3px 3px 0 var(--line);
+}
+
+.trip__icon svg {
+  width: 46px;
+  height: 46px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.trip__icon circle {
+  fill: #fff;
+}
+
+.trip li.is-reached .trip__icon {
+  background: var(--color);
+}
+
+/* White lines on blue, like the other blue pieces */
+.trip li:nth-child(4).is-reached svg {
+  stroke: #fff;
+}
+
+.trip li.is-here .trip__icon {
+  animation: trip-land 0.45s 0.38s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.is-playing.is-moving li .trip__icon {
+  transition: background 0.2s 0.4s;
+}
+
+.trip li.is-here circle {
+  animation: trip-think 0.4s 0.4s 2 alternate;
+}
+
+.trip li.is-here circle:nth-of-type(even) {
+  animation-delay: 0.55s;
+}
+
+.trip h3 {
+  margin: 18px 0 0;
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.trip__who {
+  margin: 5px 0 0;
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.trip__says {
+  display: inline-block;
+  margin: 12px 0 0;
+  padding: 4px 9px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  font: 700 12px/1.4 var(--mono);
+  opacity: 0;
+}
+
+.trip li.is-reached .trip__says {
+  opacity: 1;
+}
+
+.trip li.is-here .trip__says {
+  animation: slap 0.3s 0.45s ease-out backwards;
+}
+
+.trip__again {
+  min-height: 44px;
+  margin-top: 20px;
+  padding: 0 8px;
+  border: 0;
+  color: var(--ink);
+  background: none;
+  font-size: 21px;
+  cursor: pointer;
+}
+
+.trip__again:hover:enabled {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.trip__again:disabled {
+  color: var(--ink-soft);
+  cursor: default;
+}
+
+@keyframes trip-hop {
+  0% { transform: none; }
+  45% { transform: translateY(-46px) rotate(190deg) scale(1.15); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes trip-land {
+  40% { transform: translateY(5px) scale(1.07, 0.9); }
+}
+
+@keyframes trip-think {
+  to { fill: var(--yellow); }
+}
+
+/* Top to bottom on phones and small tablets */
+@media (max-width: 860px) {
+  .trip {
+    padding: 0 20px 80px;
+  }
+
+  .trip__track {
+    --icon: 64px;
+
+    max-width: 400px;
+    margin-top: 36px;
+  }
+
+  .trip ol {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 132px;
+  }
+
+  .trip li {
+    display: grid;
+    grid-template-columns: var(--icon) minmax(0, 1fr);
+    gap: 20px;
+    padding: 0;
+    text-align: left;
+  }
+
+  .trip__icon svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  .trip h3 {
+    margin-top: 0;
+  }
+
+  .trip__says {
+    margin-top: 8px;
+  }
+
+  .trip__rail {
+    top: 32px;
+    bottom: 100px;
+    left: 32px;
+    width: 0;
+    border-top: 0;
+    border-left: 2px dashed var(--frame);
+  }
+
+  .trip__rail::after {
+    top: 0;
+    left: -3px;
+    width: 4px;
+    height: 100%;
+    transform: scaleY(var(--progress));
+  }
+
+  .trip__packet {
+    top: calc((100% - 132px) * var(--progress) - 21px);
+    left: 21px;
+  }
+
+  @keyframes trip-hop {
+    0% { transform: none; }
+    45% { transform: translateX(-40px) rotate(-190deg) scale(1.1); }
+    100% { transform: rotate(-360deg); }
+  }
+}
+
+@media print {
+  .trip__again {
+    display: none;
+  }
+}

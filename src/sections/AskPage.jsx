@@ -1,26 +1,28 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { links } from '../data.js'
 import { papers, pickTool, showCall } from '../lib/askPage.js'
+import { floodFrom } from '../motion.js'
 import { scrollToCard } from '../scrollToCard.js'
 import './AskPage.css'
 
 const examples = ['make the page pink', 'show me the AI agent', 'email Siddharth']
 
 const tools = {
-  set_paper: ({ color }) => document.documentElement.style.setProperty('--paper', papers[color]),
+  set_paper: ({ color }, box) => floodFrom(box, () => document.documentElement.style.setProperty('--paper', papers[color])),
   open_project: ({ id }) => scrollToCard(document.getElementById(`${id}-title`).closest('.project')),
   go_to: ({ section }) => document.getElementById(section).scrollIntoView(),
   write_email: () => window.location.assign(`mailto:${links.email}`),
 }
 
 export default function AskPage() {
+  const box = useRef(null)
   const [text, setText] = useState('')
   const [call, setCall] = useState(null)
   const [state, setState] = useState('idle') // idle, done, asking, denied or unknown
 
   function run(next) {
     setState('done')
-    tools[next.tool](next.args)
+    tools[next.tool](next.args, box.current)
   }
 
   function ask(request) {
@@ -34,7 +36,7 @@ export default function AskPage() {
   }
 
   return (
-    <div className="ask">
+    <div className="ask" ref={box}>
       <form className="ask__form" onSubmit={(event) => { event.preventDefault(); ask(text) }}>
         <label className="ask__prompt" htmlFor="ask-text">
           <span aria-hidden="true">&gt;</span>

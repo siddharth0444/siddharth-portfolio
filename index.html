@@ -37,6 +37,10 @@
         "sameAs": ["https://github.com/siddharth0444", "https://www.linkedin.com/in/siddharthrajak"]
       }
     </script>
+    <!-- The name builds itself on a first look at the top of the page, unless motion is turned off -->
+    <script>
+      if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro')
+    </script>
     <title>Siddharth Rajak — Web × AI Engineer</title>
   </head>
   <body>

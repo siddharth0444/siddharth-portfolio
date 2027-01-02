@@ -1,16 +1,40 @@
+import { useEffect, useState } from 'react'
 import { projects } from '../data.js'
 import { ArrowUpRight } from '../icons.jsx'
 import AskPage from './AskPage.jsx'
+import PixelName from './PixelName.jsx'
 import './Hero.css'
 
 const testCount = projects.reduce((sum, project) => sum + project.tests, 0)
 const liveCount = projects.filter((project) => project.status === 'Live').length
 
+// Counts up once, just after the badges land. Everyone else gets the finished number.
+function useCountUp(total) {
+  const [count, setCount] = useState(total)
+
+  useEffect(() => {
+    if (!document.documentElement.classList.contains('intro')) return undefined
+    let frame = 0
+    const begin = performance.now() + 2700
+    const tick = (now) => {
+      const t = Math.min(1, Math.max(0, (now - begin) / 1000))
+      setCount(Math.round(total * (1 - (1 - t) ** 3)))
+      if (t < 1) frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [total])
+
+  return count
+}
+
 export default function Hero() {
+  const tests = useCountUp(testCount)
+
   return (
     <section className="hero" id="top" aria-labelledby="hero-name">
       <div className="hero__badge hero__badge--left" aria-hidden="true">
-        <strong>{testCount}</strong>
+        <strong>{tests}</strong>
         <span>TESTS</span>
       </div>
       <div className="hero__badge hero__badge--right" aria-hidden="true">
@@ -30,7 +54,7 @@ export default function Hero() {
 
         <div className="hero__box">
           <h1 className="hero__name" id="hero-name">
-            Siddharth
+            <span className="hero__first">Siddharth</span>
             <span className="hero__surname"> Rajak</span>
           </h1>
           <svg className="hero__arrow hero__arrow--left" viewBox="0 0 40 30" aria-hidden="true">
@@ -69,6 +93,8 @@ export default function Hero() {
         </a>
         <a className="button button--light" href="#contact">Contact me</a>
       </div>
+
+      <PixelName />
 
       <svg className="hero__curve" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0 38 Q 500 -10 1000 30" />
