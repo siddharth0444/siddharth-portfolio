@@ -70,7 +70,7 @@ export default function Hero() {
           <span className="mono-label hero__status">
             <i aria-hidden="true" /> Open to full-stack / AI roles
           </span>
-          <span className="note hero__note hero__note--tilt" style={{ background: 'var(--mint)' }}>Jaipur, IN</span>
+          <span className="note hero__note hero__note--tilt" style={{ background: 'var(--mint)' }}>Kota, IN</span>
         </div>
       </div>
 
