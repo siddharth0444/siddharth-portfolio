@@ -15,17 +15,59 @@ export const navItems = [
 
 export const projects = [
   {
+    id: 'deckhand',
+    status: 'Working prototype',
+    title: 'Deckhand',
+    tagline:
+      'An AI agent you text from your iPhone to get things done on your Mac. Claude plans the steps, and anything risky waits until you tap Approve.',
+    metrics: ['7 tools', 'Asks before risky steps', '40 tests'],
+    tests: 40,
+    stack: ['TypeScript', 'React Native', 'Electron', 'WebSockets', 'Claude API'],
+    visual: 'deckhand',
+    code: 'https://github.com/siddharth0444/deckhand',
+    theme: 'mint',
+  },
+  {
+    id: 'shop',
+    status: 'Live',
+    title: 'Our Strange Town',
+    tagline:
+      'The website and online shop for my story channel. The server sets the price, checks every payment with Razorpay and signs every download link, all without a database.',
+    metrics: ['Real payments', 'Signed 30-day links', '27 tests'],
+    tests: 27,
+    stack: ['JavaScript', 'Node.js', 'Netlify Functions', 'Razorpay', 'CSS'],
+    visual: 'checkout',
+    demo: 'https://ourstrangetown.com',
+    demoLabel: 'Visit the site',
+    theme: 'yellow',
+  },
+  {
     id: 'credit-risk',
-    status: 'Completed',
+    status: 'Live',
     title: 'Credit Risk Scorer',
     tagline:
-      'Predicts which credit card customers will miss next month’s payment, explains every score, and sets the flag threshold by what each mistake costs. Built on 30,000 real customers.',
+      'A machine learning web app that predicts which credit card customers will miss next month’s payment, and explains every score. The trained model runs in your browser, with no server.',
     metrics: ['ROC-AUC 0.780', '27% lower cost', '72% of defaulters caught'],
-    stack: ['Python', 'scikit-learn', 'Pandas', 'Streamlit', 'pytest'],
+    tests: 56,
+    stack: ['Python', 'scikit-learn', 'JavaScript', 'Streamlit', 'pytest'],
     visual: 'bank',
     code: 'https://github.com/siddharth0444/credit-risk-scorer',
-    demo: 'https://credit-risk-scorer-h3p79hjdzkyvnondvpcp95.streamlit.app/',
+    demo: 'https://siddharth0444.github.io/credit-risk-scorer/',
     theme: 'dark',
+  },
+  {
+    id: 'supportiq',
+    status: 'MVP in progress',
+    title: 'SupportIQ',
+    tagline:
+      'An API and dashboard that read support tickets, predict their intent and sentiment, and flag the urgent ones for triage.',
+    metrics: ['FastAPI + Docker', 'Batch CSV API', '10 tests'],
+    tests: 10,
+    stack: ['Python', 'FastAPI', 'scikit-learn', 'Streamlit', 'Docker'],
+    visual: 'tickets',
+    note: 'Trained on synthetic demo data for now. A human-labelled benchmark is next.',
+    code: 'https://github.com/siddharth0444/supportiq-customer-support-intelligence',
+    theme: 'blue',
   },
   {
     id: 'air-quality',
@@ -33,36 +75,12 @@ export const projects = [
     title: 'India Air Quality',
     tagline:
       'Did the 2020 lockdown really clean India’s air? A difference-in-differences study of 26 cities that corrects for pre-existing trends instead of a naive before-and-after.',
-    metrics: ['NO₂ −39%', 'PM2.5 −33%', 'Robust to 6 alt. specs'],
+    metrics: ['NO₂ −39%', 'PM2.5 −33%', '23 tests'],
+    tests: 23,
     stack: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'pytest'],
     visual: 'city',
     code: 'https://github.com/siddharth0444/india-air-quality-analysis',
-    theme: 'yellow',
-  },
-  {
-    id: 'deckhand',
-    status: 'Working prototype',
-    title: 'Deckhand',
-    tagline:
-      'An AI agent you text from your iPhone to get things done on your Mac. Claude plans the steps, and anything risky waits until you tap Approve.',
-    metrics: ['Human in the loop', 'One-folder file access', '26 tests'],
-    stack: ['TypeScript', 'React Native', 'Electron', 'WebSockets', 'Claude API'],
-    visual: 'deckhand',
-    code: 'https://github.com/siddharth0444/deckhand',
-    theme: 'mint',
-  },
-  {
-    id: 'supportiq',
-    status: 'MVP in progress',
-    title: 'SupportIQ',
-    tagline:
-      'Reads support tickets, predicts their intent and sentiment, and flags the urgent ones for triage, served through FastAPI and a Streamlit dashboard.',
-    metrics: ['TF-IDF + LogReg', 'Batch CSV API', 'CI passing'],
-    stack: ['Python', 'scikit-learn', 'FastAPI', 'Streamlit', 'Plotly'],
-    visual: 'tickets',
-    note: 'Trained on synthetic demo data for now. A human-labelled benchmark is next.',
-    code: 'https://github.com/siddharth0444/supportiq-customer-support-intelligence',
-    theme: 'blue',
+    theme: 'pink',
   },
 ]
 
@@ -85,13 +103,13 @@ export const moreBuilds = [
 ]
 
 export const skills = [
-  { name: 'Python & SQL', icon: '🐍', color: 'yellow' },
-  { name: 'Pandas & NumPy', icon: '🐼', color: 'green' },
-  { name: 'scikit-learn', icon: '🧠', color: 'pink' },
-  { name: 'Statistics & causal inference', icon: '📊', color: 'blue', dark: true },
-  { name: 'NLP (TF-IDF)', icon: '💬', color: 'mint' },
-  { name: 'FastAPI & Streamlit', icon: '⚡', color: 'yellow' },
-  { name: 'AI agents & TypeScript', icon: '🤖', color: 'blue', dark: true },
+  { name: 'React & TypeScript', icon: '⚛️', color: 'blue', dark: true },
+  { name: 'Node.js & REST APIs', icon: '🟢', color: 'green' },
+  { name: 'AI agents & tool calling', icon: '🤖', color: 'pink' },
+  { name: 'React Native & Electron', icon: '📱', color: 'yellow' },
+  { name: 'Python & FastAPI', icon: '🐍', color: 'mint' },
+  { name: 'Payments & webhooks', icon: '💳', color: 'yellow' },
+  { name: 'scikit-learn & NLP', icon: '🧠', color: 'blue', dark: true },
   { name: 'Testing & CI', icon: '✅', color: 'green' },
 ]
 

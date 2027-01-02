@@ -1,0 +1,156 @@
+/* Try-to-cheat-it checkout on the shop card */
+.till {
+  color: var(--ink);
+  background: #fbfaf6;
+  font-size: 14px;
+}
+
+.till__bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 10px 14px;
+  border-bottom: 1.5px solid var(--rule);
+}
+
+.till__bar .mono-label {
+  margin: 0;
+  font-size: 10px;
+}
+
+.till__tag {
+  color: var(--ink-soft);
+}
+
+.till__body {
+  padding: 16px 14px 12px;
+}
+
+.till__label {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.till__attempts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 14px;
+}
+
+.till__attempts button {
+  padding: 5px 9px;
+  border: 1.5px solid var(--line);
+  color: var(--ink);
+  background: #fff;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.till__attempts button:hover {
+  background: var(--mint);
+}
+
+.till__attempts button[aria-pressed='true'] {
+  color: #fff;
+  background: var(--ink);
+}
+
+.till__receipt {
+  position: relative;
+  padding: 6px 14px 12px;
+  border: 1.5px dashed var(--frame);
+  background: #fff;
+}
+
+.till__receipt ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.till__receipt li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--rule);
+  animation: till-in 0.2s calc(var(--i) * 0.13s) ease-out both;
+}
+
+.till__receipt li > span:first-child {
+  flex: none;
+  width: 14px;
+  font: 700 15px var(--mono);
+}
+
+.till__pass > span:first-child { color: #12693c; }
+
+.till__fail {
+  color: #a3241c;
+  font-weight: 700;
+}
+
+.till__skipped {
+  color: #77716a;
+}
+
+.till__stamp {
+  position: absolute;
+  top: 92px;
+  right: 12px;
+  padding: 5px 10px;
+  border: 3px solid currentColor;
+  color: #b83a17;
+  background: rgba(255, 255, 255, 0.9);
+  font: 700 17px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: rotate(-7deg);
+  animation: till-stamp 0.25s 0.75s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+
+.till__stamp--open {
+  color: #12693c;
+}
+
+/* Two lines of room, so the card keeps its height */
+.till__receipt .till__answer {
+  min-height: 48px;
+  margin: 10px 0 0;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.till__rule {
+  margin: 10px 0 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+@keyframes till-in {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+
+@keyframes till-stamp {
+  from { opacity: 0; transform: rotate(-7deg) scale(1.8); }
+}
+
+@media (max-width: 560px) {
+  .till__attempts button {
+    min-height: 44px;
+  }
+
+  .till__stamp {
+    position: static;
+    display: inline-block;
+    margin-top: 14px;
+  }
+
+  .till__receipt .till__answer {
+    min-height: 72px;
+  }
+}

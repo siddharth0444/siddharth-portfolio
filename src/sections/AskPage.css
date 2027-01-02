@@ -1,0 +1,141 @@
+/* The hero's command line: type a request and the page changes itself */
+.ask {
+  width: min(620px, 100%);
+  margin: 24px auto 0;
+}
+
+.ask__form {
+  display: flex;
+  align-items: stretch;
+  border: 2px solid var(--line);
+  background: #fff;
+  box-shadow: 3px 3px 0 var(--line);
+}
+
+.ask__form:focus-within {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.ask__prompt {
+  display: grid;
+  place-items: center;
+  padding-left: 14px;
+  color: var(--blue);
+  font: 700 17px var(--mono);
+}
+
+.ask input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  padding: 0 10px;
+  border: 0;
+  outline: none;
+  color: var(--ink);
+  background: none;
+  font: 500 16px var(--mono); /* smaller text makes iPhones zoom in */
+}
+
+.ask input::placeholder {
+  color: var(--ink-soft);
+  opacity: 1;
+}
+
+.ask__run {
+  padding: 0 18px;
+  border: 0;
+  color: #fff;
+  background: var(--ink);
+  cursor: pointer;
+}
+
+.ask__run:hover {
+  background: var(--blue);
+}
+
+.ask__examples {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 18px;
+  margin-top: 8px;
+}
+
+.ask__examples button {
+  min-height: 32px;
+  padding: 0 4px;
+  border: 0;
+  color: var(--ink);
+  background: none;
+  font-size: 20px;
+  text-decoration: underline wavy var(--red) 1px;
+  text-underline-offset: 5px;
+  cursor: pointer;
+}
+
+.ask__examples button:hover {
+  background: var(--yellow);
+}
+
+/* One fixed line, so the buttons below don't jump when an answer appears */
+.ask__log {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 12px;
+  min-height: 36px;
+  margin-top: 4px;
+  font-size: 14px;
+}
+
+.ask__hint {
+  color: var(--ink-soft);
+}
+
+.ask__log code {
+  padding: 3px 8px;
+  background: var(--yellow);
+  font: 700 13px var(--mono);
+}
+
+.ask__done { color: #12693c; }
+.ask__denied { color: #a3241c; }
+
+.ask__approve {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ask__approve button {
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1.5px solid var(--line);
+  color: var(--ink);
+  background: #fff;
+  cursor: pointer;
+}
+
+.ask__approve .ask__yes {
+  background: var(--mint);
+}
+
+@media (max-width: 720px) {
+  .ask {
+    margin-top: 20px;
+  }
+
+  .ask__examples button,
+  .ask__approve button {
+    min-height: 44px;
+  }
+
+  .ask__log {
+    min-height: 76px;
+    align-content: flex-start;
+  }
+}

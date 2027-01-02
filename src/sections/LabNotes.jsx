@@ -86,8 +86,8 @@ export default function LabNotes({ project, next, onNext, onClose }) {
         </section>
 
         <footer className="notes__foot">
-          <a className="mono-label notes__code" href={project.code} target="_blank" rel="noreferrer">
-            View code <ArrowUpRight />
+          <a className="mono-label notes__code" href={project.code ?? project.demo} target="_blank" rel="noreferrer">
+            {project.code ? 'View code' : project.demoLabel} <ArrowUpRight />
           </a>
           <button type="button" className="mono-label notes__next" onClick={() => onNext(next)}>
             Next: {next.title} →

@@ -1,17 +1,21 @@
+import { projects } from '../data.js'
 import { ArrowUpRight } from '../icons.jsx'
-import HeroFit from './HeroFit.jsx'
+import AskPage from './AskPage.jsx'
 import './Hero.css'
+
+const testCount = projects.reduce((sum, project) => sum + project.tests, 0)
+const liveCount = projects.filter((project) => project.status === 'Live').length
 
 export default function Hero() {
   return (
     <section className="hero" id="top" aria-labelledby="hero-name">
       <div className="hero__badge hero__badge--left" aria-hidden="true">
-        <strong>0.780</strong>
-        <span>ROC-AUC</span>
+        <strong>{testCount}</strong>
+        <span>TESTS</span>
       </div>
       <div className="hero__badge hero__badge--right" aria-hidden="true">
-        <strong>−39%</strong>
-        <span>NO₂</span>
+        <strong>{liveCount}</strong>
+        <span>LIVE APPS</span>
       </div>
 
       <div className="hero__nameplate">
@@ -19,7 +23,7 @@ export default function Hero() {
           Built end to end
         </span>
         <span className="sticker hero__sticker hero__sticker--right" style={{ background: 'var(--yellow)' }}>
-          Shows the math
+          Ships with tests
         </span>
 
         <p className="hand hero__hello">my name is</p>
@@ -38,25 +42,25 @@ export default function Hero() {
         </div>
 
         <div className="hero__notes">
-          <span className="note hero__note" style={{ background: 'var(--yellow)' }}>Data Scientist</span>
+          <span className="note hero__note" style={{ background: 'var(--yellow)' }}>Web × AI Engineer</span>
           <span className="mono-label hero__status">
-            <i aria-hidden="true" /> Open to DS / ML roles
+            <i aria-hidden="true" /> Open to full-stack / AI roles
           </span>
           <span className="note hero__note hero__note--tilt" style={{ background: 'var(--mint)' }}>Jaipur, IN</span>
         </div>
       </div>
 
-      <HeroFit />
-
       <p className="hero__headline">
-        I turn messy data into <span className="nowrap">models<span className="hero__icon hero__icon--target" aria-hidden="true" /></span>{' '}
+        I build web apps with <span className="nowrap">AI<span className="hero__icon hero__icon--target" aria-hidden="true" /></span>{' '}
         <br />
         people can actually <span className="nowrap">use.<span className="hero__icon hero__icon--flower" aria-hidden="true">✿</span></span>
       </p>
 
       <p className="hero__sub">
-        BTech CS graduate (2026). I clean the data, compare the models, say what they can’t do, and ship them behind an API or an app.
+        CS graduate (2026). I build the front end, the back end and the AI part, test all three, and say what they can’t do.
       </p>
+
+      <AskPage />
 
       <div className="hero__actions">
         <a className="button button--dark" href="#projects">

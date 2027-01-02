@@ -3,13 +3,14 @@ import { moreBuilds, projects } from '../data.js'
 import { ArrowUpRight } from '../icons.jsx'
 import { scrollToCard } from '../scrollToCard.js'
 import BankGame from './BankGame.jsx'
+import CheckoutDemo from './CheckoutDemo.jsx'
 import CityPicker from './CityPicker.jsx'
 import DeckhandReplay from './DeckhandReplay.jsx'
 import LabNotes from './LabNotes.jsx'
 import TicketDemo from './TicketDemo.jsx'
 import './Projects.css'
 
-const demos = { bank: BankGame, city: CityPicker, deckhand: DeckhandReplay, tickets: TicketDemo }
+const demos = { bank: BankGame, checkout: CheckoutDemo, city: CityPicker, deckhand: DeckhandReplay, tickets: TicketDemo }
 
 // Tabbing with the keyboard can land on a control hidden under a later card
 function uncoverFocus(event) {
@@ -56,12 +57,14 @@ function ProjectCard({ project, index, onOpenNotes }) {
           <button type="button" className="project__notes mono-label" aria-label={`Lab notes for ${project.title}`} onClick={onOpenNotes}>
             Lab notes
           </button>
-          <a href={project.code} target="_blank" rel="noreferrer" className="mono-label">
-            View code <ArrowUpRight />
-          </a>
+          {project.code && (
+            <a href={project.code} target="_blank" rel="noreferrer" className="mono-label">
+              View code <ArrowUpRight />
+            </a>
+          )}
           {project.demo && (
             <a href={project.demo} target="_blank" rel="noreferrer" className="mono-label">
-              Live demo <ArrowUpRight />
+              {project.demoLabel ?? 'Live demo'} <ArrowUpRight />
             </a>
           )}
         </div>

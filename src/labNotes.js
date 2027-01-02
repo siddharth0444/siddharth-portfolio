@@ -51,11 +51,11 @@ export const labNotes = {
     steps: [
       { title: 'Text from the iPhone', detail: 'Paired by QR code over the same Wi-Fi' },
       { title: 'Claude picks a step', detail: 'List, read, write, move, run or open' },
-      { title: 'Ask the human', detail: 'Writing, moving and commands wait for Approve. No answer in 5 minutes means no' },
+      { title: 'Ask the human', detail: 'Writing, moving, commands, links and apps wait for Approve. No answer in 5 minutes means no' },
       {
-        title: 'Check the file path',
-        risk: 'The AI could ask for a file outside its folder, directly or through a shortcut.',
-        fix: 'Every path is traced to its real location and refused if it leaves the folder. Tests cover both tricks.',
+        title: 'Lock the command in',
+        risk: 'A file can hide instructions that trick the AI, and a busy person might approve them.',
+        fix: 'Approved commands run in a macOS sandbox: no internet, and none of your files outside one folder. A test attacks it with a malicious file and approves everything.',
       },
       { title: 'Do it, report back', detail: 'Live progress on both screens' },
     ],
@@ -63,9 +63,32 @@ export const labNotes = {
       'One failed request could have broken every request after it. If the chat history keeps an action without its result, the next request to Claude fails too. So a failed turn is rolled back completely.',
     limits: [
       'The phone and the Mac have to be on the same Wi-Fi.',
-      'Once you approve a shell command, it can reach beyond the folder. Read it before you tap.',
-      'Opening apps and links doesn’t ask first.',
+      'An approved command can still change anything inside its folder, so read it before you tap.',
+      'Commands have no internet, so it can’t download or install anything.',
       'Without a Claude API key, it runs in a demo mode that knows only a few phrases.',
+    ],
+  },
+  shop: {
+    question: 'Can a shop with no database take real money, and never hand files to someone who didn’t pay?',
+    steps: [
+      { title: 'Start the order', detail: 'The server sets the price, never the page' },
+      { title: 'Take the payment', detail: 'In Razorpay’s own checkout, so card details never reach my server' },
+      {
+        title: 'Check the payment',
+        risk: 'Anyone can send the server a message that says “I paid”.',
+        fix: 'The server works out Razorpay’s signature itself, then asks Razorpay about the payment before it opens anything.',
+      },
+      { title: 'Sign the link', detail: 'It works for 30 days, and any edit breaks it' },
+      { title: 'Check again at download', detail: 'A refunded order closes its files' },
+      { title: 'Lost the link?', detail: 'The payment ID and email together bring it back' },
+    ],
+    twist:
+      'The best database was none. Razorpay already keeps every order, so the shop asks it each time. There’s no customer table to back up or leak, and a refund counts straight away.',
+    limits: [
+      'If Razorpay is down, downloads stop too.',
+      'A buyer can still share the files. Each PDF has their email printed on it, which only discourages that.',
+      'It sells one product in two versions. A bigger shop would need a database.',
+      'The code is private, because the files it sells live next to it. I’m happy to walk through it on a call.',
     ],
   },
   supportiq: {

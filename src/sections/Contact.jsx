@@ -14,11 +14,11 @@ export default function Contact() {
 
         <p className="hand contact__hello">psst — i’m hiring-ready</p>
         <h2 className="contact__title" id="contact-title">
-          Got a data problem?<br />
+          Got something to build?<br />
           <span>Let’s talk.</span>
         </h2>
         <p className="contact__text">
-          I’m looking for Data Scientist and ML Engineer roles where I can work on real data with an experienced team. Available to start immediately.
+          I’m looking for full-stack and AI engineer roles where I can build real products with an experienced team. Remote or on site, and available to start immediately.
         </p>
 
         <div className="contact__email">

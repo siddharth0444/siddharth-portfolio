@@ -35,7 +35,7 @@
   --card: var(--ink);
   --card-ink: #fff;
   --card-soft: rgba(255, 255, 255, 0.72);
-  --tab: var(--blue);
+  --tab: var(--ink);
 
   position: relative;
   z-index: calc(var(--i) + 1);
@@ -66,6 +66,13 @@
   --tab: var(--mint);
 }
 
+.project--pink {
+  --card: var(--pink);
+  --card-ink: var(--ink);
+  --card-soft: rgba(29, 27, 25, 0.9);
+  --tab: var(--pink);
+}
+
 .project--blue {
   --card: var(--blue);
   --card-soft: rgba(255, 255, 255, 0.9);
@@ -75,7 +82,7 @@
 .project__tab {
   position: absolute;
   bottom: 100%;
-  left: calc(var(--i) * 24%);
+  left: calc(var(--i) * 20%);
   padding: 14px 44px 12px 22px;
   border: 0;
   color: var(--card-ink);
